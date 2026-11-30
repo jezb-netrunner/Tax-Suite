@@ -111,9 +111,10 @@ describe('deadlineCsv', () => {
     const q3 = lines.find(l => l.startsWith('2026-11-16,1701Q,'))
     expect(q3).toContain('File & pay quarterly income tax,BIR,Q3 2026,Upcoming,')
     expect(q3).toContain('Moved from 2026-11-15 (weekend); NCR-only holiday: BIR tax advisory of November 2026 allows until 2026-11-19')
-    // An extended date says which issuance moved it, and an unconfirmed coverage is flagged.
+    // An extended date says which issuance moved it and whom it covers.
     const nov = lines.find(l => l.startsWith('2026-11-13,1601-C,'))
-    expect(nov).toContain('Unconfirmed: check with the agency; Extended by RMC 118-2026 (was 2026-11-10). For returns filed through eBIRForms; eFPS dates did not move.')
+    expect(nov).toContain('Extended by RMC 118-2026 (was 2026-11-10). For non-eFPS filers (returns filed through eBIRForms); eFPS dates did not move.')
+    expect(nov).not.toContain('Unconfirmed')
   })
 
   it('a filtered calendar (BIR only) writes only the rows it shows', () => {

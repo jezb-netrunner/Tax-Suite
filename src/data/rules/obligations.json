@@ -37,7 +37,7 @@
         "NIRC Sec 74(A), as amended by RA 10963 (TRAIN)"
       ],
       "confidence": "verified",
-      "notes": "No Q4 return; the fourth quarter is reconciled on the annual return. The Q1 filing is also where the 8% election is made each year. Claiming 2307 credits for the quarter? The SAWT goes with the return via eSubmission (RR 2-2006); scanned 2307s may be lodged through eAFS quarterly groups."
+      "notes": "No Q4 return; the fourth quarter is reconciled on the annual return. The Q1 filing is also where the 8% election is made each year. Claiming 2307 credits for the quarter? The SAWT goes with the return via eSubmission (RR 2-2006); the scanned 2307s follow within 15 days of filing, a separately dated item on this calendar."
     },
     {
       "id": "bir-1701a-annual",
@@ -212,7 +212,7 @@
         "NIRC Sec 75 & 77(B), as amended"
       ],
       "confidence": "verified",
-      "notes": "Due within 60 days following the close of each of the first three quarters of the taxable year, calendar or fiscal. SAWT via eSubmission when 2307 credits are claimed; scanned 2307s may go through eAFS quarterly groups (RMC 82-2020)."
+      "notes": "Due within 60 days following the close of each of the first three quarters of the taxable year, calendar or fiscal. SAWT via eSubmission when 2307 credits are claimed; the scanned 2307s follow within 15 days of filing (RR 9-2001 Sec 14; eAFS quarterly files per RMC 82-2020), a separately dated item on this calendar."
     },
     {
       "id": "bir-1702-annual",
@@ -264,7 +264,7 @@
         "RMC 3-2006"
       ],
       "confidence": "verified",
-      "notes": "Due with each 1702Q (within 60 days of the close of each of the first three quarters, following the corporation's taxable year) whenever 2307 credits are claimed for the quarter; nothing claimed, nothing due. A .dat file via eSubmission (esubmission@bir.gov.ph) or eFPS; scanned 2307s may go through eAFS quarterly groups (RMC 82-2020)."
+      "notes": "Due with each 1702Q (within 60 days of the close of each of the first three quarters, following the corporation's taxable year) whenever 2307 credits are claimed for the quarter; nothing claimed, nothing due. A .dat file via eSubmission (esubmission@bir.gov.ph) or eFPS; the scanned 2307s follow within 15 days of filing (RR 9-2001 Sec 14; eAFS quarterly files per RMC 82-2020)."
     },
     {
       "id": "bir-sawt-corp-annual",
@@ -310,12 +310,54 @@
         "day": 30
       },
       "legalBasis": [
-        "RMC 44-2021 (15 days from the statutory deadline or actual e-filing, whichever is later)",
-        "RMC 49-2020 & RMC 82-2020 (eAFS file groups & naming)",
-        "RMC 20-2026 (CY2025 guidelines; eAFS as the default channel)"
+        "RMC 20-2026 (CY2025: within 15 days from the deadline of filing; for a late return, within 15 days from filing; eAFS as the default channel)",
+        "RMC 51-2024 & RMC 34-2025 (the same 15 days for CY2023 and CY2024)",
+        "RMC 49-2020, RMC 82-2020 & RMC 43-2021 (eAFS files & naming)"
       ],
       "confidence": "verified",
       "notes": "April 30 is the date for returns filed by April 15; file the return late and the 15-day window runs from the actual e-filing date instead. Only 'if applicable': nothing to upload means nothing due. Skipping it costs ₱1,000 per document (₱500 for micro/small taxpayers) and puts claimed 2307 credits at risk; season RMCs occasionally move the date (May 15, 2026 for CY2025 per RMC 30-2026/39-2026)."
+    },
+    {
+      "id": "bir-qitr-attachments-individual",
+      "title": "Submit the scanned 2307s of your quarterly income tax return",
+      "desc": "Scanned copies of the Forms 2307 you claimed on the quarter's 1701Q, with the e-mail that confirms your SAWT, uploaded to eAFS in the quarterly files.",
+      "form": "via eAFS",
+      "agency": "BIR",
+      "category": "income",
+      "appliesTo": {
+        "allOf": [
+          "individual-business",
+          "receives-2307"
+        ]
+      },
+      "schedule": {
+        "kind": "quarterly_fixed",
+        "entries": [
+          {
+            "label": "Q1",
+            "month": 5,
+            "day": 30
+          },
+          {
+            "label": "Q2",
+            "month": 8,
+            "day": 30
+          },
+          {
+            "label": "Q3",
+            "month": 11,
+            "day": 30
+          }
+        ]
+      },
+      "legalBasis": [
+        "RR 9-2001 Sec 14 (eFPS filers: the certificate of withholding tax within 15 days from the date of filing Forms 1702, 1702Q, 2550M, 2550Q and 2551)",
+        "RR 2-2006 Sec 2, as amended by RR 2-2015 and RR 16-2021 (scanned 2307s in place of hard copies, for all taxpayers)",
+        "RMC 82-2020 & RMC 4-2021 (eAFS takes the attachments of quarterly income tax returns)",
+        "RMC 117-2021 (eAFS, DVD-R or USB; one mode per period)"
+      ],
+      "confidence": "needs_review",
+      "notes": "The date shown is 15 days after the due date of the 1701Q, the last possible day: the 15 days are counted from the day you e-file, so filing early brings it earlier. The 15 days are written in RR 9-2001 for eFPS filers and for the corporate, VAT and percentage tax returns; for Form 1701Q and for eBIRForms filers no issuance read here states the number of days, so confirm with your RDO. The SAWT itself is due with the return. eAFS is one way to submit; DVD-R or USB with a notarized certification is the other (one mode per period). Nothing claimed for the quarter, nothing to submit. The same applies to 2307s credited on a 2550Q or 2551Q."
     },
     {
       "id": "bir-annual-itr-2nd-installment",
@@ -361,12 +403,44 @@
         "day": 30
       },
       "legalBasis": [
-        "RMC 44-2021 (15 days from the statutory deadline or actual e-filing, whichever is later)",
+        "RMC 20-2026 (CY2025: within 15 days from the deadline of filing; for a late return, within 15 days from filing)",
         "RMC 82-2020 (fiscal-year eAFS naming)",
-        "RMC 43-2021 (RPT & tax-credit file groups)"
+        "RMC 43-2021 (Form 1709 & tax-credit files)",
+        "RMC 44-2021 (the same 15 days for Form 1709)"
       ],
       "confidence": "verified",
       "notes": "15 days after the annual return's due date (April 30 for calendar-year corporations filing by April 15); a late-filed return runs the window from actual e-filing instead. The eAFS Transaction Reference Number doubles as the BIR-received proof the SEC accepts with the AFS."
+    },
+    {
+      "id": "bir-qitr-attachments-corp",
+      "title": "Submit the scanned 2307s of the quarterly income tax return",
+      "desc": "Scanned copies of the Forms 2307 claimed on the quarter's 1702Q, with the e-mail that confirms the SAWT, uploaded to eAFS in the quarterly files.",
+      "form": "via eAFS",
+      "agency": "BIR",
+      "category": "income",
+      "appliesTo": {
+        "allOf": [
+          "type:corporation",
+          "receives-2307"
+        ]
+      },
+      "schedule": {
+        "kind": "quarterly_offset",
+        "quarters": [
+          1,
+          2,
+          3
+        ],
+        "daysAfterEnd": 75
+      },
+      "legalBasis": [
+        "RR 9-2001 Sec 14 (eFPS filers: the certificate of withholding tax within 15 days from the date of filing Forms 1702, 1702Q, 2550M, 2550Q and 2551)",
+        "RR 2-2006 Sec 2, as amended by RR 2-2015 and RR 16-2021 (scanned 2307s in place of hard copies, for all taxpayers)",
+        "RMC 82-2020 & RMC 4-2021 (eAFS takes the attachments of quarterly income tax returns)",
+        "RMC 117-2021 (eAFS, DVD-R or USB; one mode per period)"
+      ],
+      "confidence": "needs_review",
+      "notes": "The date shown is 15 days after the due date of the 1702Q (75 days after the quarter closes), the last possible day: RR 9-2001 Sec 14 counts the 15 days from the day the return is e-filed, so filing early brings it earlier, and a 1702Q due date that moved for a weekend or holiday may leave a day or two more. That section is written for eFPS filers; for eBIRForms filers no issuance read here states the number of days, so confirm with your RDO. The SAWT itself is due with the return. eAFS is one way to submit; DVD-R or USB with a notarized certification is the other (one mode per period). Nothing claimed for the quarter, nothing to submit. The same applies to 2307s credited on a 2550Q or 2551Q."
     },
     {
       "id": "bir-2551q",
@@ -398,7 +472,7 @@
         "NIRC Sec 116 & 128(A)(1), as amended by RA 11534 (CREATE)"
       ],
       "confidence": "verified",
-      "notes": "Within 25 days after the close of each taxable quarter. Electing the 8% option removes this filing entirely for the year."
+      "notes": "Within 25 days after the close of each taxable quarter. Electing the 8% option removes this filing entirely for the year. If percentage tax was withheld from you (Form 2307, for example by a government office), the SAWT goes with this return, and the scanned 2307s follow within 15 days of filing (RR 9-2001 Sec 14)."
     },
     {
       "id": "bir-2550q",
@@ -428,7 +502,7 @@
         "RR 3-2024"
       ],
       "confidence": "verified",
-      "notes": "Quarterly filing only; the monthly 2550M has not been required since January 2023, though RMC 52-2023 still allows optional monthly filing for the first two months of a quarter. Since April 27, 2024 the VAT base for services is gross SALES (billed/accrual), with an output-VAT credit for receivables that stay uncollected past the agreed period (Sec 110(D), RMC 65-2024)."
+      "notes": "Quarterly filing only; the monthly 2550M has not been required since January 2023, though RMC 52-2023 still allows optional monthly filing for the first two months of a quarter. Since April 27, 2024 the VAT base for services is gross SALES (billed/accrual), with an output-VAT credit for receivables that stay uncollected past the agreed period (Sec 110(D), RMC 65-2024). If a government buyer withheld VAT from you (Form 2307), the SAWT goes with this return, and the scanned 2307s follow within 15 days of filing (RR 9-2001 Sec 14)."
     },
     {
       "id": "bir-slsp",
@@ -725,7 +799,8 @@
       "legalBasis": [
         "RR 11-2018",
         "RR 1-2014 & RMC 5-2014 (alphalist integral to the return)",
-        "RMC 15-2025 (Alphalist Data Entry & Validation Module v7.4)"
+        "RMC 15-2025 (Alphalist Data Entry & Validation Module v7.4)",
+        "RMC 55-2026 (May 26, 2026: the alphalist is due on the same date as its return)"
       ],
       "confidence": "verified",
       "notes": "Due with the quarterly withholding return: the last day of the month after each calendar quarter, alongside the 1601-EQ (expanded) and/or 1601-FQ (final). A QAP that fails validation or doesn't conform to the format is deemed NOT received and the return treated as not validly filed, putting the related expense deductions at risk. Module v7.4 was patched Nov 2025 and Jan 2026; re-validate .dat files after each patch."
@@ -783,6 +858,31 @@
       ],
       "confidence": "verified",
       "notes": "Within 20 days from the close of the quarter, or upon the payee's request together with the income payment."
+    },
+    {
+      "id": "bir-payor-sworn-declaration",
+      "title": "Submit your sworn declaration with the list of payees who gave you theirs (only if any did)",
+      "desc": "For withholding agents: the sworn declaration (Annex C) stating how many payees gave you their sworn declarations of gross receipts or income, with the list of those payees and the copies of their Certificates of Registration, filed with the BIR office where you are registered.",
+      "form": "Sworn declaration",
+      "agency": "BIR",
+      "category": "withholding",
+      "appliesTo": {
+        "allOf": [
+          "ewt"
+        ]
+      },
+      "schedule": {
+        "kind": "annual_fixed",
+        "month": 1,
+        "day": 31,
+        "calendarBasis": true,
+        "periodBasis": "current_year"
+      },
+      "legalBasis": [
+        "RR 2-98 Sec 2.57.2, as amended by RR 11-2018 (income payor's sworn declaration, Annex C, with the list of payees)"
+      ],
+      "confidence": "verified",
+      "notes": "On or before January 31 of each year; for a payee who gives you a declaration later in the year, within 15 days after the month you received it. Payees give you theirs by January 15, or before your first payment to them. Skip this if no payee gave you a sworn declaration."
     },
     {
       "id": "bir-0619f",
@@ -1647,7 +1747,7 @@
         "RR 11-2018"
       ],
       "confidence": "needs_review",
-      "notes": "Rank-and-file benefits are taxed through compensation withholding instead. If you grant such benefits, add the 1603Q dates to your calendar with your CPA."
+      "notes": "Rank-and-file benefits are taxed through compensation withholding instead. If you grant such benefits, add the 1603Q dates to your calendar with your CPA. RR 11-2018 has this return accompanied by the Quarterly Alphalist of Payees as well; ask your RDO how it wants the list."
     },
     {
       "id": "emp-substituted",
@@ -1741,41 +1841,38 @@
       "rawDate": "2026-10-25",
       "newDate": "2026-10-29",
       "basis": "RMC 115-2026",
-      "notes": "RMC 115-2026 (Oct 26, 2026) moved the quarterly VAT and percentage tax returns due October 26, 2026, with their required attachments, to October 29, 2026, without penalties, because the eFPS was unavailable (reported by GMA News, the Inquirer and DZRH)."
+      "notes": "RMC 115-2026 (Oct 26, 2026) moved the filing and payment of Forms 2550Q and 2551Q that fell due on October 26, 2026 to October 29, 2026, without penalties, because the eFPS was unavailable. Its title covers the required attachments as well; its text names the two returns. Read from the BIR's copy of the circular on November 30, 2026."
     },
     {
       "obligationId": "bir-2551q",
       "rawDate": "2026-10-25",
       "newDate": "2026-10-29",
       "basis": "RMC 115-2026",
-      "notes": "RMC 115-2026 (Oct 26, 2026) moved the quarterly VAT and percentage tax returns due October 26, 2026, with their required attachments, to October 29, 2026, without penalties, because the eFPS was unavailable (reported by GMA News, the Inquirer and DZRH)."
+      "notes": "RMC 115-2026 (Oct 26, 2026) moved the filing and payment of Forms 2550Q and 2551Q that fell due on October 26, 2026 to October 29, 2026, without penalties, because the eFPS was unavailable. Its title covers the required attachments as well; its text names the two returns. Read from the BIR's copy of the circular on November 30, 2026."
     },
     {
       "obligationId": "bir-1601c",
       "rawDate": "2026-11-10",
       "newDate": "2026-11-13",
       "basis": "RMC 118-2026",
-      "scope": "For returns filed through eBIRForms; eFPS dates did not move.",
-      "coverageConfirmed": false,
-      "notes": "RMC 118-2026 moved returns and payments that fell due on November 10, 2026 (and certain ones due November 10 to 12) to November 13, 2026, nationwide, because the eBIRForms Offline Package was unavailable; deadlines for filings through other systems, such as the eFPS, did not move (reported Nov 11, 2026 by the Tribune, the Inquirer and the Manila Bulletin). The circular's list of returns was not seen here."
+      "scope": "For non-eFPS filers (returns filed through eBIRForms); eFPS dates did not move.",
+      "notes": "RMC 118-2026 (Nov 10, 2026) moved to November 13, 2026, nationwide, the returns and payments due November 10 that it lists, because the eBIRForms Offline Package was unavailable. The list names Forms 1601-C, 0619-E and 0619-F of non-eFPS filers for October 2026 (also 1600-VT and 1600-PT with their monthly alphalist, 1606, 0620, 2200-M and 2200-C, and one-time returns and Form 0605 payments due November 10 to 12). Deadlines for filings through other systems did not move. Read from the BIR's copy of the circular on November 30, 2026."
     },
     {
       "obligationId": "bir-0619e",
       "rawDate": "2026-11-10",
       "newDate": "2026-11-13",
       "basis": "RMC 118-2026",
-      "scope": "For returns filed through eBIRForms; eFPS dates did not move.",
-      "coverageConfirmed": false,
-      "notes": "RMC 118-2026 moved returns and payments that fell due on November 10, 2026 (and certain ones due November 10 to 12) to November 13, 2026, nationwide, because the eBIRForms Offline Package was unavailable; deadlines for filings through other systems, such as the eFPS, did not move (reported Nov 11, 2026 by the Tribune, the Inquirer and the Manila Bulletin). The circular's list of returns was not seen here."
+      "scope": "For non-eFPS filers (returns filed through eBIRForms); eFPS dates did not move.",
+      "notes": "RMC 118-2026 (Nov 10, 2026) moved to November 13, 2026, nationwide, the returns and payments due November 10 that it lists, because the eBIRForms Offline Package was unavailable. The list names Forms 1601-C, 0619-E and 0619-F of non-eFPS filers for October 2026 (also 1600-VT and 1600-PT with their monthly alphalist, 1606, 0620, 2200-M and 2200-C, and one-time returns and Form 0605 payments due November 10 to 12). Deadlines for filings through other systems did not move. Read from the BIR's copy of the circular on November 30, 2026."
     },
     {
       "obligationId": "bir-0619f",
       "rawDate": "2026-11-10",
       "newDate": "2026-11-13",
       "basis": "RMC 118-2026",
-      "scope": "For returns filed through eBIRForms; eFPS dates did not move.",
-      "coverageConfirmed": false,
-      "notes": "RMC 118-2026 moved returns and payments that fell due on November 10, 2026 (and certain ones due November 10 to 12) to November 13, 2026, nationwide, because the eBIRForms Offline Package was unavailable; deadlines for filings through other systems, such as the eFPS, did not move (reported Nov 11, 2026 by the Tribune, the Inquirer and the Manila Bulletin). The circular's list of returns was not seen here."
+      "scope": "For non-eFPS filers (returns filed through eBIRForms); eFPS dates did not move.",
+      "notes": "RMC 118-2026 (Nov 10, 2026) moved to November 13, 2026, nationwide, the returns and payments due November 10 that it lists, because the eBIRForms Offline Package was unavailable. The list names Forms 1601-C, 0619-E and 0619-F of non-eFPS filers for October 2026 (also 1600-VT and 1600-PT with their monthly alphalist, 1606, 0620, 2200-M and 2200-C, and one-time returns and Form 0605 payments due November 10 to 12). Deadlines for filings through other systems did not move. Read from the BIR's copy of the circular on November 30, 2026."
     }
   ]
 }

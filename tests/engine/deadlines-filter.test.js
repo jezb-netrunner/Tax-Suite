@@ -32,15 +32,15 @@ describe('filterOptions: the buttons the filter shows', () => {
 
 describe('filterDeadlines', () => {
   it('nothing picked: everything, unchanged', () => {
-    expect(list).toHaveLength(114) // 110 before the quarterly installments of local business tax were dated (Nov 12, 2026)
+    expect(list).toHaveLength(117) // 114 before the scanned 2307s of the three quarterly returns were dated (Nov 30, 2026)
     expect(isFiltered(NO_FILTER)).toBe(false)
     expect(filterDeadlines(list, NO_FILTER)).toBe(list)
   })
-  it('BIR only: the 28 BIR deadlines of the next 13 months, nothing else', () => {
+  it('BIR only: the 31 BIR deadlines of the next 13 months, nothing else', () => {
     const bir = filterDeadlines(list, pick(['BIR']))
-    expect(bir).toHaveLength(28)
+    expect(bir).toHaveLength(31)
     expect(bir.every(d => d.obligation.agency === 'BIR')).toBe(true)
-    expect(list.filter(d => d.obligation.agency === 'BIR')).toHaveLength(28)
+    expect(list.filter(d => d.obligation.agency === 'BIR')).toHaveLength(31)
   })
   it('two agencies: SSS and PhilHealth together', () => {
     const two = filterDeadlines(list, pick(['SSS', 'PhilHealth']))

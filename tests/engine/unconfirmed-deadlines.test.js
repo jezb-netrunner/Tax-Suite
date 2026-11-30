@@ -33,7 +33,8 @@ const casPosEmployer = {
 const corp = { ...defaultProfile('corporation'), name: 'Corp Inc', hasEmployees: true }
 const employee = { ...defaultProfile('employee'), name: 'Emil' }
 const freelancer2307 = { ...freelancer, name: 'Paolo with 2307s', receives2307: true }
-const PROFILES = [freelancer, freelancer2307, casPosEmployer, corp, employee]
+const corp2307 = { ...corp, name: 'Corp with 2307s', receives2307: true }
+const PROFILES = [freelancer, freelancer2307, casPosEmployer, corp, corp2307, employee]
 
 describe('H07 the reason texts', () => {
   it('are plain-language sentences', () => {
@@ -48,6 +49,8 @@ describe('H07 every needs_review obligation yields items flagged unconfirmed', (
 
   it('the rulebook has needs_review obligations to check', () => {
     expect(review.map(o => o.id)).toEqual([
+      // Nov 30, 2026: the scanned 2307s of quarterly returns (15 days confirmed for eFPS filers only).
+      'bir-qitr-attachments-individual', 'bir-qitr-attachments-corp',
       'bir-einvoicing', 'pagibig-employer', 'philhealth-self', 'pagibig-self', 'lgu-cedula', 'sec-afs-calendar',
       // Audit Nov 12, 2026: the sworn declaration is now confirmed; HARBOR, the
       // digital-services VAT reminder and the eSales report are new and unconfirmed.

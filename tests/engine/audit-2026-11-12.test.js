@@ -53,14 +53,22 @@ describe('L2: RMC 118-2026 moved returns due Nov 10, 2026 (eBIRForms) to Nov 13'
     const [d] = of(list, id)
     expect(iso(d.date)).toBe('2026-11-13')
     expect(d.extended.basis).toBe('RMC 118-2026')
-    expect(d.extended.scope).toBe('For returns filed through eBIRForms; eFPS dates did not move.')
+    expect(d.extended.scope).toBe('For non-eFPS filers (returns filed through eBIRForms); eFPS dates did not move.')
   })
-  it('the list of returns in the circular was not seen, so these dates are flagged unconfirmed', () => {
+  it('the circular itself was read on Nov 30, 2026 and lists the three returns, so the dates are no longer flagged', () => {
     const [d] = of(list, 'bir-1601c')
+    expect(isUnconfirmed(d)).toBe(false)
+    expect(d.confidenceReasons).toEqual([])
+    expect(d.extended.notes).toContain('Forms 1601-C, 0619-E and 0619-F of non-eFPS filers for October 2026')
+  })
+  it('an extension whose list of returns was not read is still flagged (coverageConfirmed: false)', () => {
+    const overrides = [{ obligationId: 'bir-1601c', rawDate: '2026-12-10', newDate: '2026-12-14', basis: 'RMC X-2026', coverageConfirmed: false }]
+    const [d] = generateDeadlines(OBLIGATIONS, employer, {
+      from: fromISO('2026-12-01'), to: fromISO('2026-12-31'), holidays: HOLIDAY_SET, refDate: fromISO('2026-12-01'), overrides,
+    }).filter(x => x.obligation.id === 'bir-1601c')
+    expect(iso(d.date)).toBe('2026-12-14')
     expect(isUnconfirmed(d)).toBe(true)
-    expect(d.confidenceReasons).toEqual([unconfirmedExtensionReason('RMC 118-2026')])
-    // The rule itself is confirmed: the month before and the month after are not flagged.
-    expect(isUnconfirmed(of(gen(employer, '2026-12-01', '2026-12-31'), 'bir-1601c')[0])).toBe(false)
+    expect(d.confidenceReasons).toEqual([unconfirmedExtensionReason('RMC X-2026')])
   })
   it('Pag-IBIG, due the same day, is not moved by a BIR circular', () => {
     expect(dates(list, 'pagibig-employer')).toEqual(['2026-11-10'])

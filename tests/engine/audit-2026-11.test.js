@@ -98,8 +98,10 @@ describe('SEC, Pag-IBIG, abatement, closure and freelancer items', () => {
     expect(ob('bir-payee-sworn-declaration').confidence).toBe('verified')
     expect(ob('bir-payee-sworn-declaration').notes).toContain('on or before January 15 of each year')
   })
-  it('the eAFS file-size limit is not stated as a figure (sources disagree)', () => {
-    expect(attachments.eafsSystem.value.fileFormat).not.toMatch(/\d+(\.\d+)?\s*(GB|MB)/)
+  it('the eAFS file-size figure is the one printed in RMC 82-2020 (read Nov 30, 2026), with a pointer to the portal', () => {
+    // Left out on Nov 8, 2026 because secondary sources disagreed (4.8 GB, 4.8 MB, 10 MB).
+    expect(attachments.eafsSystem.value.fileFormat).toContain('RMC 82-2020 sets 4.8 GB')
+    expect(attachments.eafsSystem.value.fileFormat).toContain('the portal may show a lower limit')
   })
 })
 

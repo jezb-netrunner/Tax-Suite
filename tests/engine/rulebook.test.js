@@ -46,7 +46,11 @@ describe('H07 register covers every rule and its confidence', () => {
     const review = Object.entries(paths).filter(([, c]) => c === 'needs_review').map(([p]) => p).sort()
     // Audit Nov 12, 2026: the VAT registration timing (RR 8-2018) and the sworn
     // declaration date are confirmed; three new unconfirmed items were added.
+    // Nov 30, 2026: the 15 days for the scanned 2307s of quarterly returns are
+    // confirmed only for eFPS filers (RR 9-2001 Sec 14), so the rule and its two
+    // calendar items are unconfirmed.
     expect(review).toEqual([
+      'attachments.json:quarterlyAttachmentDeadline',
       'contributions.json:pagibigCompensationBase',
       'contributions.json:philhealthShareRounding',
       'corporate.json:excessMcitCredit',
@@ -64,6 +68,8 @@ describe('H07 register covers every rule and its confidence', () => {
       'obligations.json:obligations[id=bir-esales]',
       'obligations.json:obligations[id=bir-fbt-note]',
       'obligations.json:obligations[id=bir-micro-abatement-2026]',
+      'obligations.json:obligations[id=bir-qitr-attachments-corp]',
+      'obligations.json:obligations[id=bir-qitr-attachments-individual]',
       'obligations.json:obligations[id=lgu-cedula]',
       'obligations.json:obligations[id=pagibig-employer]',
       'obligations.json:obligations[id=pagibig-self]',
