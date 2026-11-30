@@ -74,7 +74,8 @@ describe('Proclamation No. 1447 s.2026: NCR-only holidays, Nov 16 to 18, 2026', 
 describe('SEC, Pag-IBIG, abatement, closure and freelancer items', () => {
   it('SEC MC 16-2026 penalty suspension is noted on the AFS and GIS items', () => {
     for (const id of ['sec-afs-calendar', 'sec-afs-fiscal', 'sec-gis']) {
-      expect(ob(id).notes).toContain('SEC MC 16-2026 suspends the monthly late-filing penalties')
+      expect(ob(id).notes).toContain('suspends the monthly late-filing penalties for the AFS and GIS until Dec 31, 2026')
+      expect(ob(id).notes).toContain('a request lodged from Jan 1, 2027 carries the monthly penalty again')
     }
   })
   it('Pag-IBIG employer dates are flagged unconfirmed after HDMF Circular 499-2026', () => {

@@ -1,8 +1,8 @@
 {
-  "$comment": "Philippine non-working days used for deadline shifting. 2026: per Proclamation No. 1006 s.2025 (verified Aug 4, 2026, incl. the separately proclaimed Eid dates, Proc 1189 and 1264 s.2026). 2027: per Proclamation No. 1427 s.2026 (signed Sept 8, 2026, as reported by the PCO, GMA News and Philstar): the dates fixed by law plus four special non-working days (Feb 6, Mar 27, Nov 2, Dec 24). Eid'l Fitr / Eid'l Adha 2027 are proclaimed separately and are added when proclaimed. Special WORKING days (e.g. EDSA anniversary, Feb 25) are excluded; offices are open.",
+  "$comment": "Philippine non-working days used for deadline shifting. 2026: per Proclamation No. 1006 s.2025 (verified Aug 4, 2026, incl. the separately proclaimed Eid dates, Proc 1189 and 1264 s.2026). 2027: per Proclamation No. 1427 s.2026 (signed Sept 8, 2026; text read on lawphil.net, Nov 30, 2026): the dates fixed by law plus four special non-working days (Feb 6, Mar 27, Nov 2, Dec 24). Eid'l Fitr / Eid'l Adha 2027 are proclaimed separately and are added when proclaimed. Special WORKING days (e.g. EDSA anniversary, Feb 25) are excluded; offices are open.",
   "shiftRule": {
     "value": "A filing/payment deadline falling on a Saturday, Sunday, or non-working holiday moves to the next working day",
-    "legalBasis": ["RMC 65-2016 (a deadline on a Saturday, Sunday or holiday moves to the next working day)", "The rule printed in the BIR's annual Tax Calendar and form instructions ('If the due date falls on a Saturday, Sunday or holiday, the deadline shall be moved to the next working day')", "RR 26-2002 (same treatment in the eFPS staggered-filing framework)"],
+    "legalBasis": ["RMC 65-2016 (a deadline on a Saturday, Sunday or holiday moves to the next working day)", "The rule printed in the BIR's annual Tax Calendar and form instructions ('If the due date falls on a Saturday, Sunday or holiday, the deadline shall be moved to the next working day')"],
     "confidence": "verified",
     "notes": "Applied per agency (rollOverByAgency below): BIR, SSS, PhilHealth and Pag-IBIG dates move to the next working day; LGU, SEC and DOLE dates stay on the date set by law, with a note to act on the last working day before. Moved deadlines only ever move later, never earlier; weekday special non-working days (Dec 8, Dec 24, Dec 31) move deadlines just like regular holidays; purely LOCAL holidays do not move national e-filing deadlines. The 13th-month-pay deadline never moves: it must be met on or before Dec 24."
   },
@@ -11,9 +11,9 @@
     "SSS": { "policy": "next_working_day", "legalBasis": ["SSS payment-deadline rule (sss.gov.ph): a deadline on a Saturday, Sunday or holiday may be paid on the next working day"], "confidence": "verified" },
     "PhilHealth": { "policy": "next_working_day", "legalBasis": ["PhilHealth Circular No. 0001, s. 2014"], "confidence": "verified" },
     "Pag-IBIG": { "policy": "next_working_day", "legalBasis": ["HDMF Circular 499-2026, as reported by the Philippine Information Agency (Nov 7, 2026): a due date on a non-working day moves to the next working day; the circular text was not read here"], "confidence": "needs_review" },
-    "LGU": { "policy": "statutory_date", "legalBasis": ["Local Government Code (RA 7160) Secs 139, 161 and 167 set fixed last days; no weekend roll-over rule found"], "confidence": "needs_review", "note": "If this falls on a weekend or holiday, pay or file on the last working day before, unless your LGU or the agency allows later." },
+    "LGU": { "policy": "statutory_date", "legalBasis": ["Local Government Code (RA 7160) Secs 139, 161 and 167 set fixed last days and have no weekend rule of their own", "EO 292 (Administrative Code) Book I Sec 28: an act due on a regular holiday or special day may be done on the next business day (it does not mention Saturdays and Sundays)"], "confidence": "needs_review", "note": "If this falls on a weekend or holiday, pay or file on the last working day before, unless your LGU or the agency allows later." },
     "SEC": { "policy": "statutory_date", "legalBasis": ["SEC MC 9-2026 treats a weekend or holiday e-filing as filed on the next working day; it does not extend the deadline"], "confidence": "needs_review", "note": "If this falls on a weekend or holiday, pay or file on the last working day before, unless your LGU or the agency allows later." },
-    "DOLE": { "policy": "statutory_date", "legalBasis": ["PD 851 IRR and the annual DOLE labor advisories set fixed dates; no roll-over rule found"], "confidence": "needs_review", "note": "If this falls on a weekend or holiday, pay or file on the last working day before, unless your LGU or the agency allows later." }
+    "DOLE": { "policy": "statutory_date", "legalBasis": ["PD 851 rules and the annual DOLE labor advisories set fixed dates and have no weekend rule of their own", "EO 292 (Administrative Code) Book I Sec 28: an act due on a regular holiday or special day may be done on the next business day (it does not mention Saturdays and Sundays)"], "confidence": "needs_review", "note": "If this falls on a weekend or holiday, pay or file on the last working day before, unless your LGU or the agency allows later." }
   },
   "noShiftNote": "This date never moves later: if it falls on a weekend or holiday, do it on the last working day before.",
   "confidence": "needs_review",
@@ -21,7 +21,7 @@
     "2026": "verified",
     "2027": "verified"
   },
-  "confidenceNote": "2026 dates are verified against Proclamation No. 1006 s.2025 and the Eid proclamations. 2027 dates are verified against Proclamation No. 1427 s.2026 as reported by the PCO, GMA News and Philstar (the Official Gazette text could not be opened here). The 2027 Eid'l Fitr and Eid'l Adha dates are not yet proclaimed and are not in the list, so a deadline next to them may still move one more day.",
+  "confidenceNote": "2026 dates are verified against Proclamation No. 1006 s.2025 and the Eid proclamations. 2027 dates are verified against Proclamation No. 1427 s.2026 (text read on lawphil.net on Nov 30, 2026). The 2027 Eid'l Fitr and Eid'l Adha dates are not yet proclaimed and are not in the list, so a deadline next to them may still move one more day.",
   "fixedByLaw": {
     "value": [
       { "rule": "date", "month": 1, "day": 1, "name": "New Year's Day", "type": "regular" },
@@ -41,7 +41,7 @@
     ],
     "legalBasis": ["EO 292 (Administrative Code of 1987) Book I Sec 26, as amended by RA 9492", "RA 9256 (Ninoy Aquino Day, Aug 21)", "RA 10966 (Feast of the Immaculate Conception, Dec 8)"],
     "confidence": "needs_review",
-    "notes": "The holidays fixed by law, computed for any year that has no proclaimed list below (a proclaimed list replaces them for its year). Maundy Thursday and Good Friday are the Thursday and Friday before Easter Sunday; National Heroes Day is the last Monday of August. Not included because a proclamation sets them: Eid'l Fitr and Eid'l Adha, Chinese New Year, Black Saturday, Nov 2, Dec 24, election days and other special days. A proclamation may also move a holiday under RA 9492, so until a year's list is proclaimed a deadline may move one or more days later than shown."
+    "notes": "The holidays fixed by law, computed for any year that has no proclaimed list below (a proclaimed list replaces them for its year). Maundy Thursday and Good Friday are the Thursday and Friday before Easter Sunday; National Heroes Day is the last Monday of August. Not included because a proclamation sets them: Eid'l Fitr and Eid'l Adha, Chinese New Year, Black Saturday, Nov 2, Dec 24, election days and other special days. RA 9492 itself puts Araw ng Kagitingan, Labor Day, Independence Day, Ninoy Aquino Day, Bonifacio Day and Rizal Day on the Monday nearest the date unless a proclamation says otherwise; proclamations since 2011 have kept the actual dates, which is what this list uses, so until a year's list is proclaimed a deadline may move one or more days later than shown."
   },
   "holidays": [
     { "date": "2026-01-01", "name": "New Year's Day", "type": "regular" },
@@ -109,11 +109,11 @@
       }
     ],
     "legalBasis": [
-      "BIR tax advisory signed by the Commissioner (reported Nov 11, 2026 by the Inquirer, the Tribune, the Manila Bulletin and Bombo Radyo): returns and payments due Nov 16 to 18, 2026 may be filed and paid until Nov 19, 2026 by taxpayers of the listed NCR offices",
+      "BIR Tax Advisory of November 10, 2026 (read from the BIR's copy): returns and payments due Nov 16 to 18, 2026 may be filed and paid until Nov 19, 2026 by taxpayers of the listed NCR offices",
       "Proclamation No. 1447 s.2026"
     ],
     "confidence": "verified",
-    "notes": "A deadline moved for one region and one agency only. The calendar keeps the national date and shows the later date in a note, because the profile does not say where the taxpayer is registered. The advisory's list of offices was not seen here: check that your revenue district office is on it."
+    "notes": "A deadline moved for one region and one agency only. The calendar keeps the national date and shows the later date in a note, because the profile does not say where the taxpayer is registered. The advisory lists RDOs 24, 26 to 34, 38 to 45 (for RDO 45, Marikina addresses only), 47 to 52, 53A and 53B, and Large Taxpayers offices 116, 121, 124, 125 and 126: check that yours is on it."
   },
   "pendingHolidays": [
     {
@@ -123,7 +123,7 @@
     }
   ],
   "notes2027": {
-    "confidence": "needs_review",
+    "confidence": "verified",
     "notes": "Proclamation No. 1427 s.2026 (Sept 8, 2026) set the 2027 holidays: the regular holidays and special days fixed by law, plus special non-working days on Feb 6 (Chinese New Year, a Saturday), Mar 27 (Black Saturday), Nov 2 (All Souls' Day, a Tuesday) and Dec 24 (Christmas Eve, a Friday). Feb 25 (EDSA anniversary) stays a special WORKING day. Still pending: Eid'l Fitr and Eid'l Adha 2027 (astronomical estimates: Eid'l Fitr about Mar 9, Eid'l Adha about May 16), proclaimed separately closer to the dates; add them here when proclaimed. Nov 2, 2027 moves the Q3 2027 1601-EQ, 1601-FQ and QAP and the September 2027 SSS and PhilHealth payments from Tue Nov 2 to Wed Nov 3."
   }
 }

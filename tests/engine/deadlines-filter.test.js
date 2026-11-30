@@ -32,7 +32,7 @@ describe('filterOptions: the buttons the filter shows', () => {
 
 describe('filterDeadlines', () => {
   it('nothing picked: everything, unchanged', () => {
-    expect(list).toHaveLength(117) // 114 before the scanned 2307s of the three quarterly returns were dated (Nov 30, 2026)
+    expect(list).toHaveLength(105) // Nov 30, 2026: +3 for the scanned 2307s of the quarterly returns; −13 monthly PhilHealth reminders, +1 for the yearly PhilHealth date
     expect(isFiltered(NO_FILTER)).toBe(false)
     expect(filterDeadlines(list, NO_FILTER)).toBe(list)
   })

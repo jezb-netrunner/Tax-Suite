@@ -70,8 +70,8 @@ describe('L2: RMC 118-2026 moved returns due Nov 10, 2026 (eBIRForms) to Nov 13'
     expect(isUnconfirmed(d)).toBe(true)
     expect(d.confidenceReasons).toEqual([unconfirmedExtensionReason('RMC X-2026')])
   })
-  it('Pag-IBIG, due the same day, is not moved by a BIR circular', () => {
-    expect(dates(list, 'pagibig-employer')).toEqual(['2026-11-10'])
+  it('Pag-IBIG is not moved by a BIR circular (its own date is the 7th since Nov 30, 2026: Sat Nov 7 -> Mon Nov 9)', () => {
+    expect(dates(list, 'pagibig-employer')).toEqual(['2026-11-09'])
   })
 })
 
@@ -86,10 +86,13 @@ describe('L3 / D1: RMC 115-2026 moved the Q3 2026 Forms 2550Q and 2551Q to Oct 2
 })
 
 describe('D2: monthly eSales report for cash register / POS users', () => {
-  it('is dated on the 8th of the following month, moved off holidays, and flagged unconfirmed', () => {
+  it('is dated on the 8th of the following month and moved off holidays; confirmed since Nov 30, 2026 (RMO 12-2012, RMC 45-2014)', () => {
     const list = gen({ ...freelancer, usesCrmPos: true }, '2026-12-01', '2027-01-31')
     expect(dates(list, 'bir-esales')).toEqual(['2026-12-09', '2027-01-08']) // Dec 8, 2026 is a holiday
-    expect(of(list, 'bir-esales').every(isUnconfirmed)).toBe(true)
+    expect(of(list, 'bir-esales').some(isUnconfirmed)).toBe(false)
+    const rule = obligationsData.obligations.find(o => o.id === 'bir-esales')
+    expect(rule.legalBasis.join(' ')).toContain('RMC 45-2014')
+    expect(rule.notes).toContain('also a month with no sales')
   })
   it('is not shown without a cash register or POS', () => {
     expect(dates(gen(freelancer, '2026-12-01', '2027-01-31'), 'bir-esales')).toEqual([])

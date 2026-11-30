@@ -221,10 +221,10 @@ describe('SAWT for taxpayers who receive 2307s', () => {
 describe('final-withholding certificates', () => {
   const p = { ...defaultProfile('individual'), name: 'T', withholdsFwt: true }
   const list = gen(p, '2026-01-01', '2027-02-28')
-  it('2306 certificates due January 31 following the year, weekend-shifted', () => {
+  it('2306 certificates: within 20 days of each calendar quarter, like the 2307 (RR 11-2018 Sec 2.58(B)); was January 31 until Nov 30, 2026', () => {
     const d = datesOf(list, 'bir-2306-issue')
-    expect(d).toContain('2026-02-02') // Jan 31 2026 Sat → Feb 2
-    expect(d).toContain('2027-02-01') // Jan 31 2027 Sun → Feb 1
+    expect(d).toEqual(['2026-01-20', '2026-04-20', '2026-07-20', '2026-10-20', '2027-01-20'])
+    expect(d).toEqual(datesOf(gen({ ...p, withholdsEwt: true }, '2026-01-01', '2027-02-28'), 'bir-2307-issue'))
   })
   it('no 2306 duty without the FWT facet', () => {
     const p2 = { ...defaultProfile('individual'), name: 'T' }

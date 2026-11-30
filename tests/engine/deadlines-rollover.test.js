@@ -106,8 +106,8 @@ describe('M08 BIR, SSS, PhilHealth and Pag-IBIG unchanged: next working day', ()
   it('SSS employer Nov 2026: Thu Dec 31 -> Mon Jan 4, 2027 (DL:WS-08)', () => {
     expect(dates('sss-employer').filter(([r]) => r === '2026-12-31')).toEqual([['2026-12-31', '2027-01-04', 'next_working_day', null]])
   })
-  it('Pag-IBIG employer Sep 2026: Sat Oct 10 -> Mon Oct 12', () => {
-    expect(dates('pagibig-employer').filter(([r]) => r === '2026-10-10')).toEqual([['2026-10-10', '2026-10-12', 'next_working_day', null]])
+  it('Pag-IBIG employer Oct 2026 (the 7th since HDMF Circular 499-2026): Sat Nov 7 -> Mon Nov 9', () => {
+    expect(dates('pagibig-employer').filter(([r]) => r === '2026-11-07')).toEqual([['2026-11-07', '2026-11-09', 'next_working_day', null]])
   })
   it('PhilHealth employer Jan 2027: Mon Feb 15, 2027 stays', () => {
     expect(dates('philhealth-employer').filter(([r]) => r === '2027-02-15')).toEqual([['2027-02-15', '2027-02-15', 'next_working_day', null]])

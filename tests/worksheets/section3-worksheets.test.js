@@ -189,8 +189,7 @@ describe('3.6 Posted information', () => {
       expect(due(emp, id, '2027-09-01', '2027-12-31', '2027-10-31')).toBe('2027-11-03')
     }
     const self = individual({})
-    for (const id of ['sss-self', 'philhealth-self']) {
-      expect(due(self, id, '2027-09-01', '2027-12-31', '2027-10-31')).toBe('2027-11-03')
-    }
+    // Audit Nov 30, 2026: PhilHealth for the self-paying is one date a year (Dec 31), so only the SSS date is here.
+    expect(due(self, 'sss-self', '2027-09-01', '2027-12-31', '2027-10-31')).toBe('2027-11-03')
   })
 })

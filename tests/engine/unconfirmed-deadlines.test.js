@@ -51,10 +51,12 @@ describe('H07 every needs_review obligation yields items flagged unconfirmed', (
     expect(review.map(o => o.id)).toEqual([
       // Nov 30, 2026: the scanned 2307s of quarterly returns (15 days confirmed for eFPS filers only).
       'bir-qitr-attachments-individual', 'bir-qitr-attachments-corp',
-      'bir-einvoicing', 'pagibig-employer', 'philhealth-self', 'pagibig-self', 'lgu-cedula', 'sec-afs-calendar',
-      // Audit Nov 12, 2026: the sworn declaration is now confirmed; HARBOR, the
-      // digital-services VAT reminder and the eSales report are new and unconfirmed.
-      'sec-harbor-bo', 'bir-1600vt-digital', 'bir-micro-abatement-2026', 'bir-crm-pos', 'bir-esales', 'bir-fbt-note',
+      'bir-einvoicing', 'pagibig-employer', 'pagibig-self', 'lgu-cedula', 'sec-afs-calendar',
+      // Audit Nov 12, 2026: the sworn declaration is now confirmed; HARBOR and the
+      // digital-services VAT reminder are new and unconfirmed. Full audit of Nov 30,
+      // 2026: PhilHealth for the self-paying (Circular 2026-0011), the micro-taxpayer
+      // abatement (RR 4-2026) and the eSales report (RMO 12-2012) were read and confirmed.
+      'sec-harbor-bo', 'bir-1600vt-digital', 'bir-crm-pos', 'bir-fbt-note',
     ])
   })
 
@@ -97,11 +99,12 @@ describe('H07 every needs_review obligation yields items flagged unconfirmed', (
     expect(confidenceReasons({ id: 'x' })).toEqual([UNCONFIRMED_RULE])
   })
 
-  it('default freelancer calendar (Oct 7, 2026 + 400 days): every PhilHealth and Pag-IBIG self-employed date is flagged, 1701Q is not', () => {
+  it('default freelancer calendar (Oct 7, 2026 + 400 days): every Pag-IBIG self-employed date is flagged; 1701Q and the yearly PhilHealth date are not', () => {
     const list = generateDeadlines(OB, freelancer, { from: TODAY, to: addDays(TODAY, 400), holidays: HOLIDAY_SET, refDate: TODAY })
     const flagged = list.filter(isUnconfirmed).map(d => d.obligation.id)
     const counts = flagged.reduce((m, id) => ({ ...m, [id]: (m[id] || 0) + 1 }), {})
-    expect(counts).toEqual({ 'philhealth-self': 13, 'pagibig-self': 14, 'lgu-cedula': 1 })
+    expect(counts).toEqual({ 'pagibig-self': 14, 'lgu-cedula': 1 })
+    expect(list.filter(d => d.obligation.id === 'philhealth-self').map(d => [iso(d.date), d.confidence])).toEqual([['2026-12-31', 'verified']])
     expect(list.filter(d => d.obligation.id === 'bir-1701q').every(d => d.confidence === 'verified')).toBe(true)
   })
 })
@@ -140,15 +143,15 @@ describe('H07 dates moved past a weekend or holiday', () => {
     expect(summary(d)).toEqual({ raw: '2028-05-15', due: '2028-05-15', confidence: 'verified', reasons: [] })
   })
 
-  it('Pag-IBIG employer remittance for Sep 2026: Sat Oct 10 -> Mon Oct 12, 2026 under the needs_review Pag-IBIG roll-over rule: unconfirmed', () => {
+  it('Pag-IBIG employer remittance for Oct 2026: Sat Nov 7 -> Mon Nov 9, 2026 under the needs_review Pag-IBIG roll-over rule: unconfirmed', () => {
     expect(holidaysData.rollOverByAgency['Pag-IBIG'].confidence).toBe('needs_review')
-    const d = pick(gen(casPosEmployer, '2026-10-01', '2026-10-31'), 'pagibig-employer', '2026-10-10')
-    expect(summary(d)).toEqual({ raw: '2026-10-10', due: '2026-10-12', confidence: 'needs_review', reasons: [UNCONFIRMED_RULE, unconfirmedRollOverReason('Pag-IBIG')] })
+    const d = pick(gen(casPosEmployer, '2026-11-01', '2026-11-30'), 'pagibig-employer', '2026-11-07')
+    expect(summary(d)).toEqual({ raw: '2026-11-07', due: '2026-11-09', confidence: 'needs_review', reasons: [UNCONFIRMED_RULE, unconfirmedRollOverReason('Pag-IBIG')] })
   })
 
-  it('Pag-IBIG employer remittance for Oct 2026 on Tue Nov 10, 2026 is not moved, but the schedule itself is unconfirmed (HDMF Circular 499-2026)', () => {
-    const d = pick(gen(casPosEmployer, '2026-11-01', '2026-11-30'), 'pagibig-employer', '2026-11-10')
-    expect(summary(d)).toEqual({ raw: '2026-11-10', due: '2026-11-10', confidence: 'needs_review', reasons: [UNCONFIRMED_RULE] })
+  it('Pag-IBIG employer remittance for Nov 2026 on Mon Dec 7, 2026 is not moved, but the schedule itself is unconfirmed (HDMF Circular 499-2026, read from a firm alert)', () => {
+    const d = pick(gen(casPosEmployer, '2026-12-01', '2026-12-31'), 'pagibig-employer', '2026-12-07')
+    expect(summary(d)).toEqual({ raw: '2026-12-07', due: '2026-12-07', confidence: 'needs_review', reasons: [UNCONFIRMED_RULE] })
   })
 
   it('SSS employer remittance for Oct 2026 due Mon Nov 30 -> Tue Dec 1, 2026 (Bonifacio Day): verified', () => {

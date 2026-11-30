@@ -48,15 +48,17 @@ describe('H07 register covers every rule and its confidence', () => {
     // declaration date are confirmed; three new unconfirmed items were added.
     // Nov 30, 2026: the 15 days for the scanned 2307s of quarterly returns are
     // confirmed only for eFPS filers (RR 9-2001 Sec 14), so the rule and its two
-    // calendar items are unconfirmed.
+    // calendar items are unconfirmed. Full audit of Nov 30, 2026: confirmed from
+    // the source text and taken off this list: the excess-MCIT credit, the 2027
+    // holiday list, the eSales report, the micro-taxpayer abatement, PhilHealth
+    // for the self-paying and the 365-day interest count; added: two compromise
+    // penalty rules that the owner has to decide.
     expect(review).toEqual([
       'attachments.json:quarterlyAttachmentDeadline',
       'contributions.json:pagibigCompensationBase',
       'contributions.json:philhealthShareRounding',
-      'corporate.json:excessMcitCredit',
       'holidays.json:(top)',
       'holidays.json:fixedByLaw',
-      'holidays.json:notes2027',
       'holidays.json:rollOverByAgency.DOLE',
       'holidays.json:rollOverByAgency.LGU',
       'holidays.json:rollOverByAgency.Pag-IBIG',
@@ -65,19 +67,17 @@ describe('H07 register covers every rule and its confidence', () => {
       'obligations.json:obligations[id=bir-1600vt-digital]',
       'obligations.json:obligations[id=bir-crm-pos]',
       'obligations.json:obligations[id=bir-einvoicing]',
-      'obligations.json:obligations[id=bir-esales]',
       'obligations.json:obligations[id=bir-fbt-note]',
-      'obligations.json:obligations[id=bir-micro-abatement-2026]',
       'obligations.json:obligations[id=bir-qitr-attachments-corp]',
       'obligations.json:obligations[id=bir-qitr-attachments-individual]',
       'obligations.json:obligations[id=lgu-cedula]',
       'obligations.json:obligations[id=pagibig-employer]',
       'obligations.json:obligations[id=pagibig-self]',
-      'obligations.json:obligations[id=philhealth-self]',
       'obligations.json:obligations[id=sec-afs-calendar]',
       'obligations.json:obligations[id=sec-harbor-bo]',
+      'penalties.json:compromiseMicroSmall',
+      'penalties.json:compromiseTiersNoTaxDue',
       'penalties.json:eoptTransition',
-      'penalties.json:interestDayCount',
       'withholding-compensation.json:mweContributions',
       'withholding-compensation.json:payslipRounding',
     ])
@@ -117,7 +117,7 @@ describe('H07 register covers every rule and its confidence', () => {
     const r = ruleRegister()
     const ob = r.obligations.find(e => e.id === 'obligations.json:bir-looseleaf-books')
     expect(ob).toMatchObject({
-      title: 'Submit bound loose-leaf books', form: 'via ORUS', agency: 'BIR', confidence: 'verified',
+      title: 'Register your bound loose-leaf books in ORUS', form: 'via ORUS', agency: 'BIR', confidence: 'verified',
       when: '15 days after the taxable year ends (January 15 for calendar-year taxpayers)',
     })
     expect(r.obligations.length).toBe(obligations.obligations.length)

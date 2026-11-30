@@ -54,7 +54,9 @@ describe('H03 2027 holidays per Proclamation 1427 s.2026', () => {
     expect(due(list, 'bir-qap')).toEqual([['2027-10-31', '2027-11-03']])
     expect(due(list, 'sss-employer').filter(([raw]) => raw === '2027-10-31')).toEqual([['2027-10-31', '2027-11-03']])
     expect(due(list, 'sss-self').filter(([raw]) => raw === '2027-10-31')).toEqual([['2027-10-31', '2027-11-03']])
-    expect(due(list, 'philhealth-self').filter(([raw]) => raw === '2027-10-31')).toEqual([['2027-10-31', '2027-11-03']])
+    // Audit Nov 30, 2026: PhilHealth for the self-paying is one date a year (Dec 31), never moved later.
+    expect(due(list, 'philhealth-self')).toEqual([])
+    expect(due(gen(p, '2027-12-01', '2028-01-31'), 'philhealth-self')).toEqual([['2027-12-31', '2027-12-31']])
   })
 
   it('DL:WS-18 1702Q and SAWT, FY ending November, quarter ending Aug 31, 2027: raw Sat Oct 30 -> Wed Nov 3, 2027', () => {

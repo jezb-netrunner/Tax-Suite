@@ -28,14 +28,14 @@ const employer = {
 }
 
 describe('C08 tapping the type that is already selected', () => {
-  it('changes nothing: the employer profile keeps its 151 dated obligations (143 on Oct 7, 2026; plus the 4 quarterly installments of local business tax dated since Nov 12, 2026; plus the scanned 2307s of 3 quarterly returns and the sworn declaration of the payor, dated since Nov 30, 2026)', () => {
+  it('changes nothing: the employer profile keeps its 139 dated obligations (143 on Oct 7, 2026; +4 quarterly installments of local business tax on Nov 12, 2026; on Nov 30, 2026 +4 for the scanned 2307s and the sworn declaration of the payor, and −12 for PhilHealth, now one date a year)', () => {
     const after = changeProfileType(employer, 'individual')
     expect(after).toBe(employer)
-    expect(datedCount(employer)).toBe(151)
-    expect(datedCount(after)).toBe(151)
+    expect(datedCount(employer)).toBe(139)
+    expect(datedCount(after)).toBe(139)
     // What the old reset produced: defaults with only id, name and inputs kept.
     const oldReset = { ...defaultProfile('individual'), id: employer.id, name: employer.name, inputs: employer.inputs }
-    expect(datedCount(oldReset)).toBe(53) // 49 before the quarterly installments of local business tax were dated
+    expect(datedCount(oldReset)).toBe(41) // 49, then 53 with the quarterly installments of local business tax; 41 since PhilHealth is one date a year (Nov 30, 2026)
   })
 
   it('works for every type', () => {

@@ -23,6 +23,11 @@ const BR = incomeTax.graduatedBrackets.value
 const EIGHT = incomeTax.eightPercent.value
 const OSD = incomeTax.osd.value
 const NOLCO_YEARS = incomeTax.netOperatingLossCarryOver.value.carryOverYears
+// RR 25-2020: losses of taxable years 2020 and 2021 carry over for 5 years.
+const NOLCO_RULE = incomeTax.netOperatingLossCarryOver.value
+export const NOLCO_EXTENDED_NOTE = NOLCO_RULE.pandemicCarryOverYears
+  ? ` (${NOLCO_RULE.pandemicCarryOverYears} years for a loss of ${NOLCO_RULE.pandemicLossYears.join(' or ')})`
+  : ''
 const VAT_THRESHOLD = businessTax.vatThreshold.value
 const PCT_RATE = businessTax.percentageTaxRate.value
 export const MONTHS = MONTH_NAMES
@@ -96,10 +101,13 @@ export function gradTax(taxable) {
  *   taxYear          taxable year (default: the current year in Manila)
  *   otherIncome      other non-operating income NOT subject to final tax (M02):
  *                    counts in the 8% ₱3M test and 8% base, added after OSD /
- *                    itemized deductions; not part of the OSD or percentage-tax base
+ *                    itemized deductions; not part of the OSD or percentage-tax base.
+ *                    Under itemized deductions a loss from operations is first
+ *                    set against it (Form 1701 item 23 = item 18 + item 22)
  *   subjectToOtherPercentageTax  business subject to NIRC Secs 117-127 (no 8%)
- *   nolcoPrior       NOLCO from prior years (M04): itemized option only, and
- *                    only against business income (never compensation)
+ *   nolcoPrior       NOLCO from prior years (M04): itemized option only, against
+ *                    business income and other non-operating income (never
+ *                    compensation)
  */
 export function estimateIndividual(in_) {
   const { vatRegistered = false, mixed = false } = in_
@@ -157,14 +165,27 @@ export function estimateIndividual(in_) {
 
   const osdDeductionC = toWholePesos(mulRate(grossC, OSD.rate))
   const osdNetC = grossC - osdDeductionC
-  // Itemized (M04): a loss is shown and becomes NOLCO; NOLCO from prior years
-  // reduces business income only (not compensation, not other income).
+  // Itemized (M04; audit Nov 30, 2026). Form 1701 Schedule 3.A: Net
+  // Income/(Loss) (item 18) plus other non-operating income (item 22) is the
+  // taxable business income (item 23), so a loss from operations is first set
+  // against other non-operating income. A net operating loss is the excess of
+  // allowable deductions over the gross income of the business (RR 14-2001
+  // Sec 3.3): only what is left after other income becomes NOLCO. NOLCO from
+  // prior years is a deduction from gross income, so it reduces business and
+  // other non-operating income, never compensation.
   const businessNetC = grossC - expensesC
-  const netLossC = Math.max(0, -businessNetC)
+  const beforeNolcoC = businessNetC + otherC
+  const netLossC = Math.max(0, -beforeNolcoC)
   const nolcoPriorC = line(in_.nolcoPrior)
-  const nolcoAppliedC = Math.min(nolcoPriorC, Math.max(0, businessNetC))
+  const nolcoAppliedC = Math.min(nolcoPriorC, Math.max(0, beforeNolcoC))
   const nolcoLeftC = nolcoPriorC - nolcoAppliedC
-  const itemNetC = Math.max(0, businessNetC) - nolcoAppliedC
+  // Taxable business income with other non-operating income (Form 1701 item 23).
+  const itemTaxableC = Math.max(0, beforeNolcoC) - nolcoAppliedC
+  // The breakdown shows other income inside that figure when a loss from
+  // operations or NOLCO was set against it; otherwise on its own line, after
+  // the net business income (itemNetC), as before.
+  const otherInItemNet = otherC > 0 && (businessNetC < 0 || nolcoAppliedC > 0)
+  const itemNetC = otherInItemNet ? itemTaxableC : Math.max(0, businessNetC) - nolcoAppliedC
 
   // Mixed graduated: compensation and business net are AGGREGATED into one
   // graduated computation (single taxable income). Other non-operating income
@@ -175,7 +196,7 @@ export function estimateIndividual(in_) {
   // For mixed 8%: compensation stays graduated; business is flat 8% on gross.
   const inc8C = mixed ? compTaxC + tax8C : tax8C
   const incOsdC = gradIncomeTaxOn(osdNetC)
-  const incItemC = gradIncomeTaxOn(itemNetC)
+  const incItemC = gradLine(compC + itemTaxableC)
 
   // Income-tax credits (C02): only these reduce the annual return (1701/1701A).
   // Percentage tax is paid quarterly on Form 2551Q and never netted against them.
@@ -186,8 +207,12 @@ export function estimateIndividual(in_) {
   // amounts are entered by the user; this estimator does not compute them.
   const quarterlyPaidC = line(in_.quarterlyPaid)
   const priorYearCreditsC = line(in_.priorYearCredits)
-  // H04: 8% payments made before the ₱3M was passed are credited in full.
-  const eightPaidC = crossing ? line(in_.eightPercentPaid) : 0
+  // H04: 8% payments made before the ₱3M was passed are credited in full
+  // (RR 8-2018). Audit Nov 30, 2026: the same when sales alone stay at ₱3M or
+  // less but sales plus other non-operating income pass it, which also ends
+  // the 8% option for the year.
+  const lost8ByOtherIncome = !vatRegistered && !overThreshold && over8Ceiling
+  const eightPaidC = crossing || lost8ByOtherIncome ? line(in_.eightPercentPaid) : 0
   const creditItems = [
     { label: 'Less: tax withheld by clients (2307s)', c: cwtC },
     { label: 'Less: tax withheld by employer', c: compWithheldC },
@@ -228,7 +253,7 @@ export function estimateIndividual(in_) {
     label: mixed
       ? `Taxable income (compensation + business after itemized deductions${withOther ? ' + other income' : ''})`
       : `Taxable income (after itemized deductions${withOther ? ', plus other income' : ''})`,
-    value: P(compC + itemNetC + otherC),
+    value: P(compC + itemTaxableC),
   }]
 
   // Business tax under the graduated options: VAT all year when registered;
@@ -328,7 +353,7 @@ export function estimateIndividual(in_) {
     applied: P(nolcoAppliedC),
     left: P(nolcoLeftC),
     note: netLossC > 0
-      ? `Net loss ${pesoText(netLossC)}. This net operating loss (NOLCO) can be deducted from business income in the next ` +
+      ? `Net loss ${pesoText(netLossC)}${otherC > 0 && businessNetC < 0 ? ' (after other non-operating income)' : ''}. This net operating loss (NOLCO) can be deducted from business income in the next ` +
         `${NOLCO_YEARS} years (${taxYear + 1} to ${taxYear + NOLCO_YEARS}), but only in years you itemize deductions. ` +
         `It cannot be used while on OSD or the ${RT.eightRate} option, and those years still count toward the ${NOLCO_YEARS}.` +
         (mixed ? ' A business loss does not reduce taxable compensation.' : '')
@@ -369,16 +394,24 @@ export function estimateIndividual(in_) {
     }
     if (opt.key === 'itemized') {
       r('Less: itemized expenses', -expenses)
-      if (netLossC > 0) {
+      if (businessNetC < 0 && withOther) {
+        // A loss from operations is set against other non-operating income first.
+        r('Net loss from operations', P(businessNetC), { rule: true })
+        r('Plus: other non-operating income', other)
+        if (netLossC > 0) r('Net loss', P(netLossC), { rule: true, sub: nolco.shortNote })
+      } else if (netLossC > 0) {
         r('Net loss', P(netLossC), { rule: true, sub: nolco.shortNote })
       } else if (nolcoAppliedC > 0) {
         r('Net business income', P(businessNetC), { rule: true })
+        if (withOther) r('Plus: other non-operating income', other)
+      }
+      if (nolcoAppliedC > 0) {
         r('Less: NOLCO from prior years', -P(nolcoAppliedC), nolcoLeftC > 0
-          ? { sub: `${pesoText(nolcoLeftC)} of NOLCO is left. Each year's loss can be deducted only in the ${NOLCO_YEARS} years after the year it was incurred, so part of it may expire this year: check the year of each loss.` }
+          ? { sub: `${pesoText(nolcoLeftC)} of NOLCO is left. Each year's loss can be deducted only in the ${NOLCO_YEARS} years after the year it was incurred${NOLCO_EXTENDED_NOTE}, so part of it may expire this year: check the year of each loss.` }
           : {})
       }
-      r('Net taxable business income', itemNet, { rule: netLossC === 0 && nolcoAppliedC === 0 })
-      if (withOther) r('Plus: other non-operating income', other)
+      r(otherInItemNet ? 'Net taxable business income (with other income)' : 'Net taxable business income', itemNet, { rule: netLossC === 0 && nolcoAppliedC === 0 && !otherInItemNet })
+      if (withOther && !otherInItemNet) r('Plus: other non-operating income', other)
       if (mixed) r('Plus: taxable compensation', compensationTaxable)
       r('Graduated income tax', incItem, { strong: true })
     }
@@ -409,6 +442,7 @@ export function estimateIndividual(in_) {
     vat,
     vatRegistered,
     overThreshold,
+    lost8ByOtherIncome,
     crossing,
     vatNotIncluded,
     vatNote: vatNotIncluded ? VAT_NOTE : null,
