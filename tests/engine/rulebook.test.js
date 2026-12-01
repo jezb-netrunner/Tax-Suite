@@ -52,7 +52,8 @@ describe('H07 register covers every rule and its confidence', () => {
     // the source text and taken off this list: the excess-MCIT credit, the 2027
     // holiday list, the eSales report, the micro-taxpayer abatement, PhilHealth
     // for the self-paying and the 365-day interest count; added: two compromise
-    // penalty rules that the owner has to decide.
+    // penalty rules that the owner has to decide. Dec 1, 2026: the owner decided
+    // that a minimum wage earner's contributions reduce the taxable pay.
     expect(review).toEqual([
       'attachments.json:quarterlyAttachmentDeadline',
       'contributions.json:pagibigCompensationBase',
@@ -78,7 +79,6 @@ describe('H07 register covers every rule and its confidence', () => {
       'penalties.json:compromiseMicroSmall',
       'penalties.json:compromiseTiersNoTaxDue',
       'penalties.json:eoptTransition',
-      'withholding-compensation.json:mweContributions',
       'withholding-compensation.json:payslipRounding',
     ])
   })

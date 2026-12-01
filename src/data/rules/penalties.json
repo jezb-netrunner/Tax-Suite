@@ -78,7 +78,7 @@
     "value": { "rate": 0.5, "from": "2024-01-22", "inTotal": false },
     "legalBasis": ["RA 11976 (EOPT) Sec 45(e): 'a reduced compromise penalty rate of at least fifty percent (50%) for violations of Sections 113, 237, and 238'", "BIR Form 2550Q guidelines (April 2024) and BIR Form 1701-MS guidelines (August 2024), penalties for micro and small taxpayers: 'Compromise penalty at a reduced compromise penalty of fifty percent (50%) of the applicable rate or amount of compromise under Annex A of RMO No. 7-2015'", "RR 6-2024"],
     "confidence": "needs_review",
-    "notes": "Not settled, so the owner decides (Nov 30, 2026). The law names only the invoicing violations (Secs 113, 237 and 238), which is why the review of October 2026 removed the 50% cut from late filing. The BIR's own return guidelines for micro and small taxpayers, read on Nov 30, 2026, list the 50% compromise among the penalties of the return itself. The calculator keeps the full schedule amount in its total, the stricter reading, and shows next to it what 50% would be."
+    "notes": "Owner decision, Dec 1, 2026: keep the full schedule amount in the total and show the 50% figure beside it. The legal point itself is not settled. The law names only the invoicing violations (Secs 113, 237 and 238), which is why the review of October 2026 removed the 50% cut from late filing. The BIR's own return guidelines for micro and small taxpayers, read on Nov 30, 2026, list the 50% compromise among the penalties of the return itself. The calculator keeps the full schedule amount in its total, the stricter reading, and shows next to it what 50% would be."
   },
   "classification": {
     "value": {

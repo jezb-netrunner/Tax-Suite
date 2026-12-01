@@ -70,8 +70,8 @@ export function estimateEmployee(in_) {
   r('Less: PhilHealth employee share', -ded.philhealth)
   r('Less: Pag-IBIG employee share', -ded.pagibig)
   if (pay.mwe) {
-    r('Less: tax-free pay, after the shares above', -P(pay.exemptAfterSharesC), {
-      sub: 'A minimum wage earner pays no income tax on the minimum wage or on holiday, overtime, night-differential and hazard pay (NIRC Sec 24(A)(2); RR 11-2018). Your SSS, PhilHealth and Pag-IBIG shares come out of that tax-free pay.',
+    r('Less: tax-free pay of a minimum wage earner', -P(pay.exemptC), {
+      sub: 'A minimum wage earner pays no income tax on the minimum wage or on holiday, overtime, night-differential and hazard pay (NIRC Sec 24(A)(2); RR 11-2018). Your SSS, PhilHealth and Pag-IBIG shares above also reduce your taxable pay, as on BIR Forms 1601-C and 2316.',
     })
   }
   r('Monthly taxable compensation', monthlyTaxable, { rule: true })

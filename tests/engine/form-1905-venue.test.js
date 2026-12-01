@@ -3,7 +3,8 @@
 // its answer 13 says: "Taxpayers engaged in business who will request for
 // transfer of registration shall file it at the current RDO where the taxpayer
 // is registered"; individuals not in business may use ORUS or the new RDO.
-// The Forms page and the Checklist item say the same and cite RMC 91-2024.
+// The owner confirmed the correction on Dec 1, 2026. The Forms page and the
+// Checklist item say the same and cite RMC 91-2024.
 import { describe, it, expect } from 'vitest'
 import obligationsData from '../../src/data/rules/obligations.json'
 import { FORMS_DATA } from '../../src/data/forms.js'
