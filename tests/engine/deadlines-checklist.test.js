@@ -21,13 +21,14 @@ describe('L05 micro-taxpayer abatement item', () => {
     expect(ob.desc).not.toContain('≤')
     expect(penalties.classification.value.micro).toEqual({ grossSalesBelow: 3000000 })
   })
-  it('cites RR 4-2026 with the issuance and effectivity dates from firm alerts, flagged needs_review', () => {
+  it('cites RR 4-2026 itself (read Nov 30, 2026): the fee is paid within 5 working days from filing', () => {
     expect(ob.legalBasis).toEqual([
-      'RR 4-2026 (issued June 18, 2026; posted June 22; effective July 7, 2026, per firm alerts)',
-      'RMC 84-2026 (questions and answers on RR 4-2026: who qualifies, documents, filing, the fee)',
+      'RR 4-2026 (dated June 18, 2026; Secs 6-8: application per taxable year at the RDO, ₱5,000 fee on Form 0605, until Dec 31, 2026)',
+      'RMC 84-2026 (questions and answers on RR 4-2026)',
     ])
     expect(ob.desc).toContain('₱5,000 per taxable year')
-    expect(ob.confidence).toBe('needs_review')
+    expect(ob.notes).toContain('Pay the ₱5,000 fee on Form 0605 within 5 working days from filing')
+    expect(ob.confidence).toBe('verified')
   })
   it('is shown until Dec 31, 2026 and hidden from Jan 1, 2027', () => {
     expect(ob.showUntil).toBe('2026-12-31')

@@ -282,6 +282,24 @@ function IndividualEstimator({ app, mixed, onOpenTab, onPrintYear }) {
             </CrossingCard>
           )}
 
+          {/* Audit Nov 30, 2026: sales of ₱3M or less, but sales plus other
+              non-operating income over ₱3M. The 8% option ends for the year
+              (RR 8-2018) and what was paid under it is credited. */}
+          {r.lost8ByOtherIncome && (
+            <div className="card pad" style={{ marginTop: '16px' }}>
+              <h2 className="sec-h">Sales plus other income passed {RT.eightCeiling} this year</h2>
+              <div className="mini-warn" role="note">
+                The {RT.eightRate} option is not available this year: the whole year is on graduated rates, the {RT.percentageTaxRate} percentage
+                tax applies to your sales from January, and any {RT.eightRate} income tax already paid on your 1701Q is credited (RR 8-2018).
+                RR 8-2018 counts other non-operating income toward the {RT.eightCeiling} and tells a taxpayer who passes it to update
+                the registration to VAT; your sales alone are not over the VAT threshold, so ask your RDO or CPA whether you must register.
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: '18px', marginTop: '16px' }}>
+                <NumField emptyValue={null} label={`${RT.eightRate} income tax already paid on 1701Q this year`} value={v.eightPercentPaid} onChange={x => set('eightPercentPaid', x)} prefix="₱" hint="Credited against this year's graduated income tax. Don't count it again in the quarterly-payments box above." />
+              </div>
+            </div>
+          )}
+
           {r.nolco.note && (
             <div className="mini-warn" role="note" style={{ marginTop: '16px' }}>{r.nolco.note}</div>
           )}
@@ -691,7 +709,7 @@ function CorporationEstimator({ app, onPrintYear }) {
             options={[...years.options.map(o => [String(o.year), o.option]), ['earlier', 'An earlier year']]}
             hint={`Starts on the year whose annual return (1702-RT) is due next: ${dueNext.label}, due ${fmtISO(dueNext.dueDate)}.`}
           />
-          <NumField emptyValue={null} label="Gross sales / revenue · year" value={v.grossSales} onChange={x => set('grossSales', x)} prefix="₱" lg />
+          <NumField emptyValue={null} label="Gross sales / revenue · year" value={v.grossSales} onChange={x => set('grossSales', x)} prefix="₱" lg hint="Include other taxable income not subjected to final tax: on Form 1702-RT it is part of the income the OSD and the MCIT are computed on." />
           <NumField emptyValue={null} label="Cost of sales / services" value={v.costOfSales} onChange={x => set('costOfSales', x)} prefix="₱" />
           <SelectField
             label="Deductions"
@@ -707,7 +725,7 @@ function CorporationEstimator({ app, onPrintYear }) {
               ? `Not used with the ${RT.corpOsdRate} OSD.`
               : `Unused net operating losses from the last ${RT.nolcoYears}. Used only with itemized deductions, against taxable income (never the MCIT). Losses from ${RT.nolcoPandemicLossYears} may carry over for ${RT.nolcoPandemicYears} (RA 11494); check with your CPA.`}
           />
-          <NumField emptyValue={null} label="Total assets (excl. land)" value={v.totalAssets} onChange={x => set('totalAssets', x)} prefix="₱" hint={`For the ${RT.rcitSmall} small-corporation test (${RT.smallCorpAssetsShort} or less). A blank box counts as zero, and the breakdown then says so.`} />
+          <NumField emptyValue={null} label="Total assets (net of depreciation)" value={v.totalAssets} onChange={x => set('totalAssets', x)} prefix="₱" hint={`For the ${RT.rcitSmall} small-corporation test (${RT.smallCorpAssetsShort} or less). Net of depreciation and the allowance for bad debts. Leave out only the land where your office, plant and equipment stand; land held for sale, lease or investment counts (RMC 62-2021). A blank box counts as zero, and the breakdown then says so.`} />
           <NumField emptyValue={null} label="Creditable tax withheld (2307s)" value={v.cwt} onChange={x => set('cwt', x)} prefix="₱" />
           <NumField emptyValue={null} label="Income tax already paid on this year's quarterly returns (1702Q)" value={v.quarterlyPaid} onChange={x => set('quarterlyPaid', x)} prefix="₱" />
           <NumField emptyValue={null} label="Excess credits carried over from last year" value={v.priorYearCredits} onChange={x => set('priorYearCredits', x)} prefix="₱" hint="Only if last year's annual return carried an overpayment over to this year." />
@@ -812,7 +830,7 @@ function CorporateQuarterCard({ v, set, p, taxYear, fy, excessMcit }) {
           onChange={x => set('qQuarter', Number(x))}
           options={quarters.map(x => [String(x.q), `Q${x.q}: ${mon(x.start)} to ${mon(x.end)} ${x.end.getFullYear()}`])}
         />
-        <NumField emptyValue={null} label="Gross sales / revenue · year to date" value={v.qGrossSales} onChange={x => set('qGrossSales', x)} prefix="₱" />
+        <NumField emptyValue={null} label="Gross sales / revenue · year to date" value={v.qGrossSales} onChange={x => set('qGrossSales', x)} prefix="₱" hint="Include other taxable income not subjected to final tax." />
         <NumField emptyValue={null} label="Cost of sales · year to date" value={v.qCostOfSales} onChange={x => set('qCostOfSales', x)} prefix="₱" />
         {!osd && <NumField emptyValue={null} label="Operating expenses · year to date" value={v.qOpex} onChange={x => set('qOpex', x)} prefix="₱" />}
         {quarter > 1 && <NumField emptyValue={null} label="Income tax paid on earlier 1702Q this year" value={v.qPaidEarlier} onChange={x => set('qPaidEarlier', x)} prefix="₱" />}

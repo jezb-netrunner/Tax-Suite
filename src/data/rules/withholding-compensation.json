@@ -37,7 +37,7 @@
     },
     "legalBasis": ["RR 11-2018 Annex E (Revised Withholding Tax Table effective Jan 1, 2023)", "NIRC Sec 24(A)(2)(a) & Sec 79, as amended by RA 10963"],
     "confidence": "verified",
-    "notes": "Confirmed unchanged through Aug 2026 (no 2024-2026 issuance revised Annex E) and matched against multiple independent sources, including a worked example (₱50,000/mo → ₱1,875 + 20% × ₱16,667 = ₱5,208.40). Withholding applies to taxable compensation after mandatory SSS/PhilHealth/Pag-IBIG employee shares and non-taxable benefits. Pending House/Senate bracket bills would change these tables if enacted (TY2027 earliest)."
+    "notes": "Confirmed unchanged through Nov 30, 2026 (no 2024-2026 issuance revised Annex E; all 24 cells re-read from the BIR's Annex E of RR 11-2018) and matched against multiple independent sources, including a worked example (₱50,000/mo → ₱1,875 + 20% × ₱16,667 = ₱5,208.40). Withholding applies to taxable compensation after mandatory SSS/PhilHealth/Pag-IBIG employee shares and non-taxable benefits. Pending House/Senate bracket bills would change these tables if enacted (TY2027 earliest)."
   },
   "tablesEffectiveFrom": {
     "value": "2023-01-01",
@@ -81,7 +81,7 @@
     },
     "legalBasis": ["Wage Order No. NCR-28 (₱755 non-agriculture; ₱718 agriculture, retail/service with 15 or fewer workers and manufacturing with fewer than 10 workers; effective Sept 26, 2026)", "History: Wage Order NCR-26 (₱695 / ₱658 from July 18, 2025); Wage Order NCR-27 (₱755 / ₱780 in two tranches; implementation enjoined by the Pasig RTC, Jul-Aug 2026)"],
     "confidence": "verified",
-    "notes": "Re-checked Nov 8, 2026 (SunStar, Philstar and SweldoPH reports of the NCR-28 order taking effect Sept 26, 2026); first checked Oct 7, 2026: under Wage Order No. NCR-28 the NCR minimum wage is ₱755 a day for non-agriculture and ₱718 for agriculture, retail/service establishments with 15 or fewer workers and manufacturing establishments with fewer than 10 workers, effective Sept 26, 2026; confirm against the NWPC wage-order PDF (reported by GMA News, Daily Tribune, Philstar, Sept 2026). History: NCR-26 set ₱695 / ₱658 from July 18, 2025; NCR-27's increase (₱755, then ₱780 from Jan 20, 2027) was enjoined by the Pasig RTC (status quo ante Jul 24, TRO Jul 30, preliminary injunction Aug 13, 2026), and the injunction was still in place as reported Oct 21, 2026, with a Supreme Court petition pending; NCR-28 does not amend NCR-27. Every region has its own wage order (for example, Calabarzon and Central Visayas raised theirs in October 2026). The minimum wage earner switch on the Employee and Payroll tabs uses the daily rate you enter, not this reference."
+    "notes": "Re-checked Nov 8, 2026 (SunStar, Philstar and SweldoPH reports of the NCR-28 order taking effect Sept 26, 2026); first checked Oct 7, 2026: under Wage Order No. NCR-28 the NCR minimum wage is ₱755 a day for non-agriculture and ₱718 for agriculture, retail/service establishments with 15 or fewer workers and manufacturing establishments with fewer than 10 workers, effective Sept 26, 2026; confirmed on Nov 30, 2026 against the NWPC's own pages and the wage order (published Sept 11, effective Sept 26, 2026). History: NCR-26 set ₱695 / ₱658 from July 18, 2025; NCR-27's increase (₱755, then ₱780 from Jan 20, 2027) was enjoined by the Pasig RTC (status quo ante Jul 24, TRO Jul 30, preliminary injunction Aug 13, 2026), and the NWPC still lists NCR-27 as in litigation before RTC Pasig Branch 152 and RTC Navotas Branch 287 (Nov 30, 2026); NCR-28 does not amend NCR-27. Re-check before January 20, 2027, the date of NCR-27's second tranche (₱780 / ₱743). Every region has its own wage order (for example, Calabarzon and Central Visayas raised theirs in October 2026). The minimum wage earner switch on the Employee and Payroll tabs uses the daily rate you enter, not this reference."
   },
   "annualization": {
     "value": { "method": "graduated table on annualized taxable compensation; December adjustment trues up the year" },
@@ -93,7 +93,7 @@
     "value": { "unit": "centavo", "method": "half-up" },
     "legalBasis": ["Owner decision 3, Oct 7, 2026 (REVIEW.md 4.3); the rounding instruction on BIR Forms 1601-C and 2316 was not confirmed"],
     "confidence": "needs_review",
-    "notes": "Payslip, withholding and contribution lines are rounded half-up to the centavo (₱3.195 -> ₱3.20), computed exactly in whole centavos, and 12-month totals are 12 × the rounded monthly figure. Confirm against the current 1601-C and 2316 instructions."
+    "notes": "Payslip, withholding and contribution lines are rounded half-up to the centavo (₱3.195 -> ₱3.20), computed exactly in whole centavos, and 12-month totals are 12 × the rounded monthly figure. Read on Nov 30, 2026: Forms 1601-C (January 2018) and 2316 carry no 'do not enter centavos' instruction and the examples in RR 11-2018 withhold to the centavo, so centavo amounts are right; the half-up rule itself is still an owner default."
   },
   "mweExempt": {
     "value": {
@@ -104,12 +104,12 @@
     },
     "legalBasis": ["NIRC Sec 24(A)(2), as amended by RA 9504 and RA 10963", "RR 11-2018", "Soriano v. Secretary of Finance, G.R. No. 184450, Jan 24, 2017"],
     "confidence": "verified",
-    "notes": "Statutory minimum wage earners (MWEs) are exempt from income tax on their statutory minimum wage, plus holiday pay, overtime pay, night-shift differential and hazard pay, and no tax is withheld on these. Other pay (taxable allowances, commissions) stays taxable, and so do 13th-month pay and other benefits above ₱90,000; receiving them does not cancel the exemption on the minimum wage (Soriano v. Secretary of Finance struck down the RR 10-2008 rule that said it did). The Employee and Payroll calculators apply this when 'Minimum wage earner' is switched on: monthly minimum wage = statutory daily rate × paid days a year (365, 313 or 261) ÷ 12, rounded to the centavo."
+    "notes": "Statutory minimum wage earners (MWEs) are exempt from income tax on their statutory minimum wage, plus holiday pay, overtime pay, night-shift differential and hazard pay, and no tax is withheld on these. Hazard pay counts only when it meets the conditions of RR 11-2018 (work in a hazardous area or duty, with the DOLE certification); other hazard pay is taxable. An employee whose basic pay is above the statutory minimum wage is not a minimum wage earner (RMC 50-2018). Other pay (taxable allowances, commissions) stays taxable, and so do 13th-month pay and other benefits above ₱90,000; receiving them does not cancel the exemption on the minimum wage (Soriano v. Secretary of Finance struck down the RR 10-2008 rule that said it did). The Employee and Payroll calculators apply this when 'Minimum wage earner' is switched on: monthly minimum wage = statutory daily rate × paid days a year (365, 313 or 261) ÷ 12, rounded to the centavo."
   },
   "mweContributions": {
-    "value": "An MWE's SSS, PhilHealth and Pag-IBIG shares are taken from the tax-free minimum wage, so they do not reduce the taxable other pay",
-    "legalBasis": ["NIRC Sec 32(B)(7)(f)", "App assumption, Oct 7, 2026, pending CPA confirmation"],
-    "confidence": "needs_review",
-    "notes": "For a minimum wage earner with other taxable pay, the calculators tax the other pay in full and treat the employee's mandatory contributions as paid out of the exempt minimum wage (the cautious reading: it never shows less tax). Confirm against the BIR Form 2316 and alphalist instructions whether the contributions should instead reduce the taxable other pay."
+    "value": "An MWE's SSS, PhilHealth and Pag-IBIG shares reduce the taxable other pay, as for any employee",
+    "legalBasis": ["NIRC Sec 32(B)(7)(f)", "RMC 50-2018 A12 and BIR Form 1601-C item 22 (taxable compensation = total compensation less the non-taxable items, which list the statutory minimum wage and the employee's mandatory contributions separately)", "Owner decision, Dec 1, 2026 (audit of Nov 30, 2026, point 7)"],
+    "confidence": "verified",
+    "notes": "For a minimum wage earner with other taxable pay, taxable compensation is total pay less the tax-free pay (the minimum wage and the holiday, overtime, night-differential and hazard pay) and less the employee's mandatory contributions, as on BIR Forms 1601-C and 2316. Decided by the owner on Dec 1, 2026. Until then the calculators treated the contributions as paid out of the tax-free minimum wage, which showed more tax (for ₱755 a day × 313 days with ₱30,000 a month of taxable allowances: ₱16,500 a year before, ₱12,103.81 now). Neither source speaks of the minimum wage earner in so many words."
   }
 }

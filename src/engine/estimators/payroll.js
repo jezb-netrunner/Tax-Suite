@@ -142,9 +142,12 @@ function dailyRateText(pesos) {
  * compensation as SSS before the caps (needs_review).
  *
  * Taxable pay: everything except the tax-free pay, less the employee's
- * mandatory contributions to the extent the tax-free pay does not already
- * absorb them (an MWE's shares come out of the tax-free minimum wage:
- * withholding-compensation.json mweContributions, needs_review).
+ * mandatory contributions. Owner decision of Dec 1, 2026: this holds for a
+ * minimum wage earner too, as on BIR Forms 1601-C and 2316, where taxable
+ * compensation is total compensation less the statutory minimum wage and less
+ * the mandatory contributions (withholding-compensation.json
+ * mweContributions). Before that date an MWE's shares were treated as paid
+ * out of the tax-free minimum wage and did not reduce the taxable pay.
  */
 export function monthlyPay(in_) {
   const C = toCentavos
@@ -163,11 +166,10 @@ export function monthlyPay(in_) {
   const bases = { sssCompensation: fromCentavos(regularPayC), pagibigCompensation: fromCentavos(regularPayC) }
   const ded = employeeMandatoryDeductions(fromCentavos(basicC), bases)
   const dedC = C(ded.total)
-  const dedFromTaxableC = Math.max(0, dedC - exemptC)
-  const taxableC = Math.max(0, grossC - exemptC - dedFromTaxableC)
+  const taxableC = Math.max(0, grossC - exemptC - dedC)
   return {
     mwe, factor, dailyRate, minimumWageC, basicC, extraC, allowancesC, otherTaxableC, grossC, exemptC,
-    bases, ded, dedC, exemptAfterSharesC: exemptC - Math.min(dedC, exemptC), taxableC,
+    bases, ded, dedC, taxableC,
     minimumWageText: `${dailyRateText(dailyRate)} × ${factor} days ÷ 12`,
   }
 }
@@ -234,10 +236,10 @@ export function estimatePayroll(in_) {
   r('Monthly gross compensation', P(payC))
   r('Less: employee shares (SSS + PhilHealth + Pag-IBIG)', -ded.total)
   if (pay.mwe) {
-    r('Less: tax-free pay of a minimum wage earner, after the employee shares', -P(pay.exemptAfterSharesC), {
+    r('Less: tax-free pay of a minimum wage earner', -P(pay.exemptC), {
       sub: `Statutory minimum wage ${pay.minimumWageText} = ${formatCentavos(pay.minimumWageC)}`
         + (pay.extraC ? `, plus ${formatCentavos(pay.extraC)} holiday, overtime, night-differential and hazard pay` : '')
-        + '. Tax-free for a minimum wage earner (NIRC Sec 24(A)(2); RR 11-2018).',
+        + '. Tax-free for a minimum wage earner (NIRC Sec 24(A)(2); RR 11-2018). The employee shares above also reduce the taxable pay, as on BIR Form 1601-C.',
     })
   }
   r('Monthly taxable compensation', monthlyTaxable, { rule: true })

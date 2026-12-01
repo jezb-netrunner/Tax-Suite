@@ -17,7 +17,7 @@ import { HOLIDAY_SET, OBLIGATIONS } from '../../lib/deadlineData.js'
 import { fyDue } from '../rulebook.js'
 import { RT, percentText } from '../ruleText.js'
 import { thresholdCrossing, crossingRows, overVatThreshold } from './crossing.js'
-import { VAT_NOTE, OVERPAYMENT_NOTE } from './individual.js'
+import { VAT_NOTE, OVERPAYMENT_NOTE, NOLCO_EXTENDED_NOTE } from './individual.js'
 
 const RCIT = corp.rcit.value
 const MCIT = corp.mcit.value
@@ -142,7 +142,7 @@ function mcitStartText(mcit, fiscalYearEndMonth) {
 // RCIT vs MCIT on one set of figures: a full year, or the year to date for a
 // 1702Q (RR 12-2007: the quarterly MCIT uses cumulative gross income).
 // M11: deduction 'osd' takes 40% of gross income (sales less cost of sales)
-// instead of the operating expenses (NIRC Sec 34(L); RR 16-2008).
+// instead of the operating expenses (NIRC Sec 34(K), formerly 34(L); RR 16-2008; RR 2-2010).
 // M04: with itemized deductions, costs above sales are a net operating loss
 // (NOLCO, NIRC Sec 34(D)(3)), and NOLCO from prior years (nolcoPriorC)
 // reduces taxable income only: never the MCIT, which is on gross income, and
@@ -219,7 +219,7 @@ function rcitRow(r, core, toDate = '') {
   r(`Regular corporate income tax @ ${percentText(core.rcitRate)}${toDate}`, fromCentavos(core.rcitC), {
     strong: !core.usesMcit,
     sub: core.smallCorp
-      ? `${RT.rcitSmall} rate: net taxable income${toDate} ≤ ${RT.smallCorpIncomeShort} and total assets ≤ ${RT.smallCorpAssetsShort} excluding land (NIRC Sec 27(A), CREATE).` +
+      ? `${RT.rcitSmall} rate: net taxable income${toDate} ≤ ${RT.smallCorpIncomeShort} and total assets ≤ ${RT.smallCorpAssetsShort}, leaving out only the land under the office, plant and equipment (NIRC Sec 27(A), CREATE; RMC 62-2021).` +
         (core.assetsBlank ? ` Total assets were left blank, so this assumes they are ${RT.smallCorpAssetsShort} or less; above that the ${RT.rcitStandard} rate applies.` : '')
       : `Standard ${RT.rcitStandard} rate (NIRC Sec 27(A), CREATE).`,
   })
@@ -232,7 +232,7 @@ function incomeRows(r, core, toDate = '', lossSub) {
   r(`Gross income${toDate}`, P(core.osd ? core.grossIncomeC : core.grossResultC), { rule: true })
   if (core.osd) {
     r(`Less: optional standard deduction (${RT.corpOsdRate} of gross income)`, -P(core.deductionC), {
-      sub: 'NIRC Sec 34(L); RR 16-2008. Chosen on the first quarterly return and kept for the whole year; the financial statements still go with the annual return.',
+      sub: 'NIRC Sec 34(K), formerly 34(L); RR 16-2008; RR 2-2010. Chosen on the first quarterly return and kept for the whole year; the financial statements still go with the annual return.',
     })
   } else {
     r('Less: operating expenses', -P(core.deductionC))
@@ -243,7 +243,7 @@ function incomeRows(r, core, toDate = '', lossSub) {
   } else if (core.nolcoAppliedC > 0) {
     r('Net income before NOLCO', P(core.netC), { rule: true })
     r('Less: NOLCO from prior years', -P(core.nolcoAppliedC), leftC > 0
-      ? { sub: `${formatPesos(leftC)} of NOLCO is left. Each year's loss can be deducted only in the ${NOLCO_YEARS} years after the year it was incurred, so part of it may expire this year: check the year of each loss.` }
+      ? { sub: `${formatPesos(leftC)} of NOLCO is left. Each year's loss can be deducted only in the ${NOLCO_YEARS} years after the year it was incurred${NOLCO_EXTENDED_NOTE}, so part of it may expire this year: check the year of each loss.` }
       : {})
   }
   r(`Net taxable income${toDate}`, P(core.taxableIncomeC), { rule: core.netLossC === 0 && core.nolcoAppliedC === 0 })
@@ -255,7 +255,9 @@ function incomeRows(r, core, toDate = '', lossSub) {
  *   costOfSales     direct costs → gross income = grossSales - costOfSales
  *   opex            deductible operating expenses (itemized)
  *   deduction       'itemized' (default) | 'osd' (40% of gross income)
- *   totalAssets     total assets excluding land (for the 20% small-corp test)
+ *   totalAssets     total assets net of depreciation, excluding only the land
+ *                   under the office, plant and equipment (RMC 62-2021), for
+ *                   the 20% small-corp test
  *   cwt             creditable withholding (2307s)
  *   quarterlyPaid   income tax already paid on this year's 1702Q returns
  *   priorYearCredits excess credits carried over from last year's annual return

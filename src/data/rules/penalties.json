@@ -20,9 +20,9 @@
   },
   "interestDayCount": {
     "value": { "daysInYear": 365, "startsAfter": "rolledDueDate", "convention": "simple interest, actual days / 365" },
-    "legalBasis": ["NIRC Sec 249(A) (interest runs from the date prescribed for payment until full payment)", "RR 21-2018", "RMC 65-2016 (a deadline on a weekend or holiday moves to the next working day)"],
-    "confidence": "needs_review",
-    "notes": "Interest counts each day from the day after the due date through the payment date. When the due date falls on a weekend or holiday it first moves to the next working day, and interest counts from the day after that working day (RMC 65-2016). Days are divided by 365, also in leap years: this is a default not yet confirmed against the RR 21-2018 illustrations or eBIRForms (on a 366-day basis, a year late across Feb 29 gives ₱12,000.00 instead of ₱12,032.88 per ₱100,000 at 12%). When the rate changes during the period (20% to 12% on Jan 1, 2018), each part is computed and rounded to the centavo separately and the parts are added."
+    "legalBasis": ["NIRC Sec 249(A) (interest runs from the date prescribed for payment until full payment)", "RR 21-2018 (Illustration 1: 442 days from Apr 16, 2019 to Jun 30, 2020 at 12% on ₱1,000,000 = ₱145,315.07, that is, days ÷ 365 across Feb 29, 2020)", "RMC 65-2016 (a deadline on a weekend or holiday moves to the next working day)"],
+    "confidence": "verified",
+    "notes": "Interest counts each day from the day after the due date through the payment date. When the due date falls on a weekend or holiday it first moves to the next working day, and interest counts from the day after that working day (RMC 65-2016). Days are divided by 365, also in leap years: RR 21-2018's own illustration counts 442 days across Feb 29, 2020 and divides by 365 (confirmed Nov 30, 2026). When the rate changes during the period (20% to 12% on Jan 1, 2018), each part is computed and rounded to the centavo separately and the parts are added."
   },
   "eoptTransition": {
     "value": { "reducedRatesBasis": "rolledDueDate", "taxDueBeforeStillUnpaid": "dueDateRatesForWholePeriod" },
@@ -42,9 +42,43 @@
       { "taxDueUpTo": 5000000, "amount": 40000 },
       { "taxDueUpTo": null, "amount": 50000 }
     ],
-    "legalBasis": ["RMO 7-2015 Annex A (failure to file/pay, NIRC Sec 255), confirmed still the operative schedule as of Aug 2026, superseding RMO 19-2007", "RR 6-2024: the 50% compromise reduction for micro & small taxpayers covers only invoicing violations (NIRC Secs 113, 237 and 238) not involving fraud, so it does not apply to late filing or payment"],
+    "legalBasis": ["RMO 7-2015 Annex A, NIRC Sec 255 row 'Failure to file and/or pay any internal revenue tax' (by the amount of tax unpaid), superseding RMO 19-2007"],
     "confidence": "verified",
-    "notes": "Compromise penalties are settlements in lieu of criminal prosecution and are consensual/negotiable; the schedule is the BIR's standard ask. The schedule follows RMO 7-2015 Annex A and is the same for every taxpayer size: late filing or payment is a Sec 255 violation, which the EOPT 50% reduction does not cover. A tax due of ₱0 (nil return filed late) falls in the first tier (₱1,000). The schedule covers only violations that do not involve fraud: for a willfully false or fraudulent return (50% surcharge) the calculator shows the compromise as not on the standard schedule, since such a case may be referred for prosecution instead. Still worth a CPA's eye before quoting a client."
+    "notes": "Compromise penalties are settlements in lieu of criminal prosecution and are consensual/negotiable; the schedule is the BIR's standard ask. This row is for a tax return filed or paid late with tax due. A return with no tax due uses the gross-sales row, and a withholding tax return the withholding row (the next two rules). The schedule covers only violations that do not involve fraud: for a willfully false or fraudulent return (50% surcharge) the calculator shows the compromise as not on the standard schedule, since such a case may be referred for prosecution instead. Still worth a CPA's eye before quoting a client."
+  },
+  "compromiseTiersNoTaxDue": {
+    "value": [
+      { "grossSalesUpTo": 50000, "amount": 1000 },
+      { "grossSalesUpTo": 100000, "amount": 3000 },
+      { "grossSalesUpTo": 500000, "amount": 5000 },
+      { "grossSalesUpTo": 5000000, "amount": 10000 },
+      { "grossSalesUpTo": 10000000, "amount": 15000 },
+      { "grossSalesUpTo": 25000000, "amount": 20000 },
+      { "grossSalesUpTo": null, "amount": 25000 }
+    ],
+    "legalBasis": ["RMO 7-2015 Annex A, NIRC Sec 255 row 'Failure to make/file/submit any return or supply correct information' (by the gross sales, earnings or receipts on the return)"],
+    "confidence": "needs_review",
+    "notes": "Added Nov 30, 2026. A return filed late with no tax due has no 'tax unpaid', so the amount comes from this row, by the gross sales, earnings or receipts shown on the return: ₱1,000 only up to ₱50,000 of sales, ₱10,000 for sales over ₱500,000 up to ₱5,000,000, and ₱25,000 above ₱25,000,000. The amounts are read from the Annex; that this is the row the BIR applies to a late return with no tax due is the common practice and the reading of the Annex, not a ruling seen here, so it is shown as unconfirmed. Until the sales are entered the calculator shows the lowest amount and says so."
+  },
+  "compromiseTiersWithholding": {
+    "value": [
+      { "taxDueUpTo": 5000, "amount": 1000 },
+      { "taxDueUpTo": 15000, "amount": 3000 },
+      { "taxDueUpTo": 20000, "amount": 5000 },
+      { "taxDueUpTo": 50000, "amount": 10000 },
+      { "taxDueUpTo": 500000, "amount": 15000 },
+      { "taxDueUpTo": 1000000, "amount": 20000 },
+      { "taxDueUpTo": null, "amount": 25000 }
+    ],
+    "legalBasis": ["RMO 7-2015 Annex A, NIRC Sec 255 row 'Failure to withhold or remit withheld taxes' (by the amount of tax not withheld or remitted)"],
+    "confidence": "verified",
+    "notes": "Added Nov 30, 2026. For a withholding tax return paid late (1601-C, 0619-E, 0619-F, 1601-EQ, 1601-FQ): the amounts differ from the tax-unpaid row (₱200,000 not remitted: ₱15,000 here, ₱20,000 there)."
+  },
+  "compromiseMicroSmall": {
+    "value": { "rate": 0.5, "from": "2024-01-22", "inTotal": false },
+    "legalBasis": ["RA 11976 (EOPT) Sec 45(e): 'a reduced compromise penalty rate of at least fifty percent (50%) for violations of Sections 113, 237, and 238'", "BIR Form 2550Q guidelines (April 2024) and BIR Form 1701-MS guidelines (August 2024), penalties for micro and small taxpayers: 'Compromise penalty at a reduced compromise penalty of fifty percent (50%) of the applicable rate or amount of compromise under Annex A of RMO No. 7-2015'", "RR 6-2024"],
+    "confidence": "needs_review",
+    "notes": "Owner decision, Dec 1, 2026: keep the full schedule amount in the total and show the 50% figure beside it. The legal point itself is not settled. The law names only the invoicing violations (Secs 113, 237 and 238), which is why the review of October 2026 removed the 50% cut from late filing. The BIR's own return guidelines for micro and small taxpayers, read on Nov 30, 2026, list the 50% compromise among the penalties of the return itself. The calculator keeps the full schedule amount in its total, the stricter reading, and shows next to it what 50% would be."
   },
   "classification": {
     "value": {
@@ -55,7 +89,7 @@
     },
     "legalBasis": ["RA 11976 (EOPT)", "RR 8-2024"],
     "confidence": "verified",
-    "notes": "Classification is by gross sales (business income only); micro & small taxpayers get the reduced surcharge/interest, halved Sec 250 penalties, and 50% off the compromise penalty for invoicing violations only (Secs 113, 237 and 238, not involving fraud). The compromise for late filing or payment (Sec 255) is not reduced. The classification is independent of Top Withholding Agent designation; a 'small' taxpayer can still be a TWA."
+    "notes": "Classification is by gross sales (business income only); micro & small taxpayers get the reduced surcharge/interest, halved Sec 250 penalties, and 50% off the compromise penalty for invoicing violations (Secs 113, 237 and 238, not involving fraud). Whether the compromise for late filing or payment is also halved is not settled: the law names only those three sections, and the BIR's return guidelines for micro and small taxpayers apply the 50% to the return's own penalties (see the compromise rule for micro and small taxpayers). The classification is what the BIR has on record (RR 8-2024: a taxpayer stays in its class unless reclassified), and it is independent of Top Withholding Agent designation; a 'small' taxpayer can still be a TWA."
   },
   "infoReturnPenalty": {
     "value": {

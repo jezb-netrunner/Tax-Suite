@@ -4,8 +4,10 @@ import { estimateIndividual } from '../../src/engine/estimators/individual.js'
 // M04 (owner decision 16): itemized expenses above gross show the net loss and
 // the NOLCO it creates (3 years, itemizing only; not usable on OSD or 8%);
 // a business loss never reduces taxable compensation. An optional "NOLCO from
-// prior years" applies to the itemized option only, and only against business
-// income. Values from the exact oracle (py/oracle.py).
+// prior years" applies to the itemized option only, against business income
+// and other non-operating income (audit Nov 30, 2026: Form 1701 item 23 is
+// item 18, net income or loss after NOLCO, plus item 22, other non-operating
+// income), never compensation. Values from the exact oracle (py/oracle.py).
 
 const opt = (r, key) => r.options.find(o => o.key === key)
 const row = (rows, re) => rows.find(x => re.test(x.label))
@@ -69,7 +71,7 @@ describe('NOLCO from prior years (itemized option only)', () => {
     expect(r.nolco.left).toBe(100000)
     expect(opt(r, 'itemized').incomeTax).toBe(0)
     expect(row(r.rowsFor(opt(r, 'itemized')), /^Less: NOLCO from prior years/).sub)
-      .toBe('₱100,000 of NOLCO is left. Each year\'s loss can be deducted only in the 3 years after the year it was incurred, so part of it may expire this year: check the year of each loss.')
+      .toBe('₱100,000 of NOLCO is left. Each year\'s loss can be deducted only in the 3 years after the year it was incurred (5 years for a loss of 2020 or 2021), so part of it may expire this year: check the year of each loss.')
   })
   it('never against compensation: mixed, ₱50,000 business income absorbs ₱50,000 of ₱100,000 NOLCO; tax ₱62,500', () => {
     const r = estimateIndividual({ gross: 300000, expenses: 250000, mixed: true, compensationTaxable: 600000, nolcoPrior: 100000 })
@@ -78,11 +80,56 @@ describe('NOLCO from prior years (itemized option only)', () => {
     expect(opt(r, 'itemized').incomeTax).toBe(62500)
     expect(opt(r, 'itemized').total).toBe(71500)
   })
-  it('not against other non-operating income: break-even business, ₱400,000 other income -> taxable ₱400,000', () => {
+  it('also against other non-operating income (Form 1701 item 23 = item 18 + item 22): break-even business, ₱400,000 other income, ₱50,000 NOLCO -> taxable ₱350,000', () => {
+    // Before Nov 30, 2026 the ₱50,000 was not applied (taxable ₱400,000, tax ₱22,500).
     const r = estimateIndividual({ gross: 1000000, expenses: 1000000, otherIncome: 400000, nolcoPrior: 50000 })
-    expect(r.nolco.applied).toBe(0)
-    expect(r.annualReturnFor(opt(r, 'itemized')).taxable[0].value).toBe(400000)
-    expect(opt(r, 'itemized').incomeTax).toBe(22500)
+    expect(r.nolco.applied).toBe(50000)
+    expect(r.nolco.left).toBe(0)
+    expect(r.annualReturnFor(opt(r, 'itemized')).taxable[0].value).toBe(350000)
+    expect(opt(r, 'itemized').incomeTax).toBe(15000) // 15% × (350,000 − 250,000)
+    const rows = r.rowsFor(opt(r, 'itemized'))
+    expect(rows.filter(x => /other non-operating income/.test(x.label))).toHaveLength(1)
+    expect(row(rows, /^Net taxable business income \(with other income\)/).value).toBe(350000)
+  })
+  it('a loss from operations is first set against other non-operating income; only the rest becomes NOLCO', () => {
+    // Sales 500,000, expenses 700,000, other income 300,000: (200,000) + 300,000 = 100,000 taxable; no NOLCO.
+    const a = estimateIndividual({ gross: 500000, expenses: 700000, otherIncome: 300000, taxYear: 2026 })
+    expect(a.netLoss).toBe(0)
+    expect(a.nolco.createdAmount).toBe(0)
+    expect(a.annualReturnFor(opt(a, 'itemized')).taxable[0].value).toBe(100000)
+    expect(opt(a, 'itemized').incomeTax).toBe(0) // was ₱7,500 on ₱300,000, with ₱200,000 shown as NOLCO
+    const rows = a.rowsFor(opt(a, 'itemized'))
+    expect(row(rows, /^Net loss from operations/).value).toBe(-200000)
+    expect(row(rows, /^Net taxable business income \(with other income\)/).value).toBe(100000)
+    // Other income smaller than the loss: (200,000) + 50,000 = (150,000), which becomes NOLCO.
+    const b = estimateIndividual({ gross: 500000, expenses: 700000, otherIncome: 50000, taxYear: 2026 })
+    expect(b.netLoss).toBe(150000)
+    expect(b.nolco.createdAmount).toBe(150000)
+    expect(opt(b, 'itemized').incomeTax).toBe(0)
+    expect(b.nolco.note).toMatch(/^Net loss ₱150,000 \(after other non-operating income\)\./)
+  })
+  it('NOLCO larger than operations: the rest is set against other income (1,000,000 − 600,000 − 500,000 + 300,000 = 200,000)', () => {
+    const r = estimateIndividual({ gross: 1000000, expenses: 600000, otherIncome: 300000, nolcoPrior: 500000 })
+    expect(r.nolco.applied).toBe(500000)
+    expect(r.nolco.left).toBe(0)
+    expect(r.annualReturnFor(opt(r, 'itemized')).taxable[0].value).toBe(200000)
+    expect(opt(r, 'itemized').incomeTax).toBe(0)
+  })
+  it('a mixed-income earner: the loss is set against other income, never against compensation', () => {
+    const r = estimateIndividual({ gross: 300000, expenses: 500000, otherIncome: 50000, mixed: true, compensationTaxable: 600000 })
+    expect(r.netLoss).toBe(150000)
+    expect(opt(r, 'itemized').incomeTax).toBe(62500) // on the ₱600,000 compensation only
+  })
+  it('the 8% already paid is credited when other income, not sales, takes the total past ₱3M', () => {
+    // Sales 2,900,000 + other income 200,000 = 3,100,000: no 8% this year (RR 8-2018).
+    const r = estimateIndividual({ gross: 2900000, otherIncome: 200000, eightPercentPaid: 150000 })
+    expect(r.lost8ByOtherIncome).toBe(true)
+    expect(r.crossing).toBe(null)
+    expect(opt(r, '8pct').eligible).toBe(false)
+    const ar = r.annualReturnFor(opt(r, 'osd'))
+    expect(ar.incomeTaxDue).toBe(387500) // 2,900,000 × 60% + 200,000 = 1,940,000 → 102,500 + 25% × 1,140,000
+    expect(ar.credits).toBe(150000)
+    expect(ar.netPayable).toBe(237500)
   })
   it('no loss and no NOLCO: no NOLCO note', () => {
     const r = estimateIndividual({ gross: 1000000, expenses: 400000 })

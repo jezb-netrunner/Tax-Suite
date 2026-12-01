@@ -3,8 +3,8 @@
   "rates": {
     "value": [
       { "atc": "WI010/WI011", "payee": "Professional fees (individual)", "rate": "5% if annual gross ≤ ₱3M with sworn declaration; 10% otherwise" },
-      { "atc": "WC010/WC011", "payee": "Professional fees (corporation)", "rate": "10% if annual gross ≤ ₱720,000; 15% otherwise" },
-      { "atc": "WI100/WC100", "payee": "Rental of real/personal property", "rate": "5%" },
+      { "atc": "WC010/WC011", "payee": "Professional fees (corporation)", "rate": "10% if annual gross ≤ ₱720,000 with the sworn statement (Annex B-3); 15% otherwise" },
+      { "atc": "WI100/WC100", "payee": "Rental of real property; rental of personal property above ₱10,000 a year", "rate": "5%" },
       { "atc": "WI120/WC120", "payee": "Contractors & subcontractors (incl. security, janitorial, IT services)", "rate": "2%" },
       { "atc": "WI158/WC158", "payee": "Purchases of goods by Top Withholding Agents", "rate": "1%" },
       { "atc": "WI160/WC160", "payee": "Purchases of services by Top Withholding Agents", "rate": "2%" },
@@ -34,6 +34,6 @@
     "value": { "rate": 0.35, "grossUpDivisor": 0.65, "form": "1603Q", "deadline": "last day of the month following each calendar quarter" },
     "legalBasis": ["NIRC Sec 33, as amended by RA 10963", "RR 11-2018"],
     "confidence": "verified",
-    "notes": "Applies only to fringe benefits given to managerial/supervisory employees (rank-and-file benefits run through compensation instead). No attachments ride the 1603Q. Out of the estimator's scope; surfaced on the employer checklist."
+    "notes": "Applies only to fringe benefits given to managerial/supervisory employees (rank-and-file benefits run through compensation instead). RR 11-2018 has the 1603Q accompanied by the quarterly alphalist of payees (whether the BIR takes one in practice was not confirmed). Out of the estimator's scope; surfaced on the employer checklist."
   }
 }

@@ -37,7 +37,7 @@
         "NIRC Sec 74(A), as amended by RA 10963 (TRAIN)"
       ],
       "confidence": "verified",
-      "notes": "No Q4 return; the fourth quarter is reconciled on the annual return. The Q1 filing is also where the 8% election is made each year. Claiming 2307 credits for the quarter? The SAWT goes with the return via eSubmission (RR 2-2006); scanned 2307s may be lodged through eAFS quarterly groups."
+      "notes": "No Q4 return; the fourth quarter is reconciled on the annual return. The Q1 filing is also where the 8% election is made each year. Claiming 2307 credits for the quarter? The SAWT goes with the return via eSubmission (RR 2-2006); the scanned 2307s follow within 15 days of filing, a separately dated item on this calendar."
     },
     {
       "id": "bir-1701a-annual",
@@ -212,7 +212,7 @@
         "NIRC Sec 75 & 77(B), as amended"
       ],
       "confidence": "verified",
-      "notes": "Due within 60 days following the close of each of the first three quarters of the taxable year, calendar or fiscal. SAWT via eSubmission when 2307 credits are claimed; scanned 2307s may go through eAFS quarterly groups (RMC 82-2020)."
+      "notes": "Due within 60 days following the close of each of the first three quarters of the taxable year, calendar or fiscal. SAWT via eSubmission when 2307 credits are claimed; the scanned 2307s follow within 15 days of filing (RR 9-2001 Sec 14; eAFS quarterly files per RMC 82-2020), a separately dated item on this calendar."
     },
     {
       "id": "bir-1702-annual",
@@ -264,7 +264,7 @@
         "RMC 3-2006"
       ],
       "confidence": "verified",
-      "notes": "Due with each 1702Q (within 60 days of the close of each of the first three quarters, following the corporation's taxable year) whenever 2307 credits are claimed for the quarter; nothing claimed, nothing due. A .dat file via eSubmission (esubmission@bir.gov.ph) or eFPS; scanned 2307s may go through eAFS quarterly groups (RMC 82-2020)."
+      "notes": "Due with each 1702Q (within 60 days of the close of each of the first three quarters, following the corporation's taxable year) whenever 2307 credits are claimed for the quarter; nothing claimed, nothing due. A .dat file via eSubmission (esubmission@bir.gov.ph) or eFPS; the scanned 2307s follow within 15 days of filing (RR 9-2001 Sec 14; eAFS quarterly files per RMC 82-2020)."
     },
     {
       "id": "bir-sawt-corp-annual",
@@ -310,12 +310,54 @@
         "day": 30
       },
       "legalBasis": [
-        "RMC 44-2021 (15 days from the statutory deadline or actual e-filing, whichever is later)",
-        "RMC 49-2020 & RMC 82-2020 (eAFS file groups & naming)",
-        "RMC 20-2026 (CY2025 guidelines; eAFS as the default channel)"
+        "RMC 20-2026 (CY2025: within 15 days from the deadline of filing; for a late return, within 15 days from filing; eAFS as the default channel)",
+        "RMC 51-2024 & RMC 34-2025 (the same 15 days for CY2023 and CY2024)",
+        "RMC 49-2020, RMC 82-2020 & RMC 43-2021 (eAFS files & naming)"
       ],
       "confidence": "verified",
       "notes": "April 30 is the date for returns filed by April 15; file the return late and the 15-day window runs from the actual e-filing date instead. Only 'if applicable': nothing to upload means nothing due. Skipping it costs ₱1,000 per document (₱500 for micro/small taxpayers) and puts claimed 2307 credits at risk; season RMCs occasionally move the date (May 15, 2026 for CY2025 per RMC 30-2026/39-2026)."
+    },
+    {
+      "id": "bir-qitr-attachments-individual",
+      "title": "Submit the scanned 2307s of your quarterly income tax return",
+      "desc": "Scanned copies of the Forms 2307 you claimed on the quarter's 1701Q, with the e-mail that confirms your SAWT, uploaded to eAFS in the quarterly files.",
+      "form": "via eAFS",
+      "agency": "BIR",
+      "category": "income",
+      "appliesTo": {
+        "allOf": [
+          "individual-business",
+          "receives-2307"
+        ]
+      },
+      "schedule": {
+        "kind": "quarterly_fixed",
+        "entries": [
+          {
+            "label": "Q1",
+            "month": 5,
+            "day": 30
+          },
+          {
+            "label": "Q2",
+            "month": 8,
+            "day": 30
+          },
+          {
+            "label": "Q3",
+            "month": 11,
+            "day": 30
+          }
+        ]
+      },
+      "legalBasis": [
+        "RR 9-2001 Sec 14 (eFPS filers: the certificate of withholding tax within 15 days from the date of filing Forms 1702, 1702Q, 2550M, 2550Q and 2551)",
+        "RR 2-2006 Sec 2, as amended by RR 2-2015 and RR 16-2021 (scanned 2307s in place of hard copies, for all taxpayers)",
+        "RMC 82-2020 & RMC 4-2021 (eAFS takes the attachments of quarterly income tax returns)",
+        "RMC 117-2021 (eAFS, DVD-R or USB; one mode per period)"
+      ],
+      "confidence": "needs_review",
+      "notes": "The date shown is 15 days after the due date of the 1701Q, the last possible day: the 15 days are counted from the day you e-file, so filing early brings it earlier. The 15 days are written in RR 9-2001 for eFPS filers and for the corporate, VAT and percentage tax returns; for Form 1701Q and for eBIRForms filers no issuance read here states the number of days, so confirm with your RDO. The SAWT itself is due with the return. eAFS is one way to submit; DVD-R or USB with a notarized certification is the other (one mode per period). Nothing claimed for the quarter, nothing to submit. The same applies to 2307s credited on a 2550Q or 2551Q."
     },
     {
       "id": "bir-annual-itr-2nd-installment",
@@ -361,12 +403,44 @@
         "day": 30
       },
       "legalBasis": [
-        "RMC 44-2021 (15 days from the statutory deadline or actual e-filing, whichever is later)",
+        "RMC 20-2026 (CY2025: within 15 days from the deadline of filing; for a late return, within 15 days from filing)",
         "RMC 82-2020 (fiscal-year eAFS naming)",
-        "RMC 43-2021 (RPT & tax-credit file groups)"
+        "RMC 43-2021 (Form 1709 & tax-credit files)",
+        "RMC 44-2021 (the same 15 days for Form 1709)"
       ],
       "confidence": "verified",
       "notes": "15 days after the annual return's due date (April 30 for calendar-year corporations filing by April 15); a late-filed return runs the window from actual e-filing instead. The eAFS Transaction Reference Number doubles as the BIR-received proof the SEC accepts with the AFS."
+    },
+    {
+      "id": "bir-qitr-attachments-corp",
+      "title": "Submit the scanned 2307s of the quarterly income tax return",
+      "desc": "Scanned copies of the Forms 2307 claimed on the quarter's 1702Q, with the e-mail that confirms the SAWT, uploaded to eAFS in the quarterly files.",
+      "form": "via eAFS",
+      "agency": "BIR",
+      "category": "income",
+      "appliesTo": {
+        "allOf": [
+          "type:corporation",
+          "receives-2307"
+        ]
+      },
+      "schedule": {
+        "kind": "quarterly_offset",
+        "quarters": [
+          1,
+          2,
+          3
+        ],
+        "daysAfterEnd": 75
+      },
+      "legalBasis": [
+        "RR 9-2001 Sec 14 (eFPS filers: the certificate of withholding tax within 15 days from the date of filing Forms 1702, 1702Q, 2550M, 2550Q and 2551)",
+        "RR 2-2006 Sec 2, as amended by RR 2-2015 and RR 16-2021 (scanned 2307s in place of hard copies, for all taxpayers)",
+        "RMC 82-2020 & RMC 4-2021 (eAFS takes the attachments of quarterly income tax returns)",
+        "RMC 117-2021 (eAFS, DVD-R or USB; one mode per period)"
+      ],
+      "confidence": "needs_review",
+      "notes": "The date shown is 15 days after the due date of the 1702Q (75 days after the quarter closes), the last possible day: RR 9-2001 Sec 14 counts the 15 days from the day the return is e-filed, so filing early brings it earlier, and a 1702Q due date that moved for a weekend or holiday may leave a day or two more. That section is written for eFPS filers; for eBIRForms filers no issuance read here states the number of days, so confirm with your RDO. The SAWT itself is due with the return. eAFS is one way to submit; DVD-R or USB with a notarized certification is the other (one mode per period). Nothing claimed for the quarter, nothing to submit. The same applies to 2307s credited on a 2550Q or 2551Q."
     },
     {
       "id": "bir-2551q",
@@ -398,7 +472,7 @@
         "NIRC Sec 116 & 128(A)(1), as amended by RA 11534 (CREATE)"
       ],
       "confidence": "verified",
-      "notes": "Within 25 days after the close of each taxable quarter. Electing the 8% option removes this filing entirely for the year."
+      "notes": "Within 25 days after the close of each taxable quarter. Electing the 8% option removes this filing entirely for the year. If percentage tax was withheld from you (Form 2307, for example by a government office), the SAWT goes with this return, and the scanned 2307s follow within 15 days of filing (RR 9-2001 Sec 14)."
     },
     {
       "id": "bir-2550q",
@@ -428,7 +502,7 @@
         "RR 3-2024"
       ],
       "confidence": "verified",
-      "notes": "Quarterly filing only; the monthly 2550M has not been required since January 2023, though RMC 52-2023 still allows optional monthly filing for the first two months of a quarter. Since April 27, 2024 the VAT base for services is gross SALES (billed/accrual), with an output-VAT credit for receivables that stay uncollected past the agreed period (Sec 110(D), RMC 65-2024)."
+      "notes": "Quarterly filing only; the monthly 2550M has not been required since January 2023, though RMC 52-2023 still allows optional monthly filing for the first two months of a quarter. Since April 27, 2024 the VAT base for services is gross SALES (billed/accrual), with an output-VAT credit for receivables that stay uncollected past the agreed period (Sec 110(D), RMC 65-2024). If a government buyer withheld VAT from you (Form 2307), the SAWT goes with this return, and the scanned 2307s follow within 15 days of filing (RR 9-2001 Sec 14)."
     },
     {
       "id": "bir-slsp",
@@ -484,7 +558,7 @@
         "RMC 98-2026 (Sept 22, 2026: coverage and operating rules)"
       ],
       "confidence": "needs_review",
-      "notes": "Coverage shown here is approximate (users of computerized accounting systems; also e-commerce sellers above micro size and large taxpayers). The Dec 31, 2026 date for the first covered group was reconfirmed in October 2026 (RR 26-2025 keeps it) and again on November 8, 2026 (RMC 98-2026 restates it; no extension found, re-checked November 12, 2026), but confirm whether this taxpayer is covered; until then SLSP/eSubmission duties continue unchanged. Separately, invoicing systems must add the creditable withholding tax field (RR 6-2026; RMC 112-2026)."
+      "notes": "Coverage shown here is approximate (users of computerized accounting systems; also e-commerce sellers above micro size and large taxpayers). The Dec 31, 2026 date for the first covered group was reconfirmed in October 2026 (RR 26-2025 keeps it) and again on November 8, 2026 (RMC 98-2026 restates it; no extension found, re-checked November 12 and November 30, 2026), but confirm whether this taxpayer is covered; until then SLSP/eSubmission duties continue unchanged. Separately, invoicing systems must add the creditable withholding tax field (RR 6-2026; RMC 112-2026). Micro taxpayers are exempt (RMC 98-2026). A covered taxpayer first secures a Permit to Issue (PTI) Electronic Invoice from its RDO before generating or issuing electronic invoices."
     },
     {
       "id": "bir-cwt-invoice-field-cas",
@@ -725,7 +799,8 @@
       "legalBasis": [
         "RR 11-2018",
         "RR 1-2014 & RMC 5-2014 (alphalist integral to the return)",
-        "RMC 15-2025 (Alphalist Data Entry & Validation Module v7.4)"
+        "RMC 15-2025 (Alphalist Data Entry & Validation Module v7.4)",
+        "RMC 55-2026 (May 26, 2026: the alphalist is due on the same date as its return)"
       ],
       "confidence": "verified",
       "notes": "Due with the quarterly withholding return: the last day of the month after each calendar quarter, alongside the 1601-EQ (expanded) and/or 1601-FQ (final). A QAP that fails validation or doesn't conform to the format is deemed NOT received and the return treated as not validly filed, putting the related expense deductions at risk. Module v7.4 was patched Nov 2025 and Jan 2026; re-validate .dat files after each patch."
@@ -783,6 +858,31 @@
       ],
       "confidence": "verified",
       "notes": "Within 20 days from the close of the quarter, or upon the payee's request together with the income payment."
+    },
+    {
+      "id": "bir-payor-sworn-declaration",
+      "title": "Submit your sworn declaration with the list of payees who gave you theirs (only if any did)",
+      "desc": "For withholding agents: the sworn declaration (Annex C) stating how many payees gave you their sworn declarations of gross receipts or income, with the list of those payees and the copies of their Certificates of Registration, filed with the BIR office where you are registered.",
+      "form": "Sworn declaration",
+      "agency": "BIR",
+      "category": "withholding",
+      "appliesTo": {
+        "allOf": [
+          "ewt"
+        ]
+      },
+      "schedule": {
+        "kind": "annual_fixed",
+        "month": 1,
+        "day": 31,
+        "calendarBasis": true,
+        "periodBasis": "current_year"
+      },
+      "legalBasis": [
+        "RR 2-98 Sec 2.57.2, as amended by RR 11-2018 (income payor's sworn declaration, Annex C, with the list of payees)"
+      ],
+      "confidence": "verified",
+      "notes": "On or before January 31 of each year; for a payee who gives you a declaration later in the year, within 15 days after the month you received it. Payees give you theirs by January 15, or before your first payment to them. Skip this if no payee gave you a sworn declaration."
     },
     {
       "id": "bir-0619f",
@@ -871,7 +971,7 @@
     {
       "id": "bir-2306-issue",
       "title": "Issue 2306 certificates to payees",
-      "desc": "Certificate of final tax withheld for each payee subjected to final withholding during the year.",
+      "desc": "Certificate of final tax withheld for each payee subjected to final withholding during the quarter.",
       "form": "2306",
       "agency": "BIR",
       "category": "withholding",
@@ -881,16 +981,22 @@
         ]
       },
       "schedule": {
-        "kind": "annual_fixed",
-        "month": 1,
-        "day": 31,
+        "kind": "quarterly_offset",
+        "quarters": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "daysAfterEnd": 20,
         "calendarBasis": true
       },
       "legalBasis": [
-        "RR 2-98 Sec 2.58(B), as amended by RR 11-2018"
+        "RR 2-98 Sec 2.58(B), as amended by RR 11-2018 (Form 2307 and Form 2306 alike: within 20 days from the close of the quarter, or with the payment when the payee asks)",
+        "BIR Form 2306 (January 2018) instructions and the BIR tax calendar, which still say January 31 of the following year"
       ],
       "confidence": "verified",
-      "notes": "On or before January 31 of the year following the year the income payment was made, or upon the payee's request together with the payment. The creditable-withholding counterpart, the 2307, is issued quarterly instead."
+      "notes": "Within 20 days from the close of each quarter, or together with the payment when the payee asks. RR 11-2018 rewrote the rule and put Form 2306 on the same quarterly timing as Form 2307; the instructions on the form itself and the BIR tax calendar still give the old date, January 31 of the following year. The earlier, quarterly date is shown because it satisfies both."
     },
     {
       "id": "sss-employer",
@@ -937,10 +1043,11 @@
       },
       "legalBasis": [
         "RA 11223 (Universal Health Care Act)",
-        "PhilHealth Circular No. 0001, s. 2014 (staggered windows by PEN)"
+        "PhilHealth Circular No. 0001, s. 2014 (staggered windows by PEN)",
+        "PhilHealth Circular 2026-0001 (one-time waiver of interest on employers' missed contributions of July 2013 to December 2024, until Dec 31, 2026)"
       ],
       "confidence": "verified",
-      "notes": "Staggered by PhilHealth Employer Number: PEN ending 0–4 remit on the 11th–15th, PEN 5–9 on the 16th–20th of the following month (re-verified Aug 26, 2026). The 15th is shown as the safe-side date; check your exact window in EPRS."
+      "notes": "Staggered by PhilHealth Employer Number: PEN ending 0–4 remit on the 11th–15th, PEN 5–9 on the 16th–20th of the following month (re-verified Aug 26, 2026). The 15th is shown as the safe-side date; check your exact window in EPRS. Missed contributions of July 2013 to December 2024: PhilHealth Circular 2026-0001 waives the interest once for employers who settle under it, but in no case beyond December 31, 2026."
     },
     {
       "id": "pagibig-employer",
@@ -956,17 +1063,16 @@
       },
       "schedule": {
         "kind": "monthly",
-        "day": 10,
+        "day": 7,
         "monthOffset": 1,
         "calendarBasis": true
       },
       "legalBasis": [
         "RA 9679 (HDMF Law)",
-        "HDMF Circular 275 (remittance staggered by first letter of the employer's registered name)",
-        "HDMF Circular 499-2026 (employers remit through the eSRS facility with a payment reference number; replaces the Circular 275 remittance schedule; reported effective Aug 21, 2026)"
+        "HDMF Circular 499-2026 (effective Aug 21, 2026: remittance through the eSRS facility with a payment reference number; a new schedule by the first letter of the employer's name, in place of Item E, Section 4 of HDMF Circular 275), as reproduced in Grant Thornton's alert of Sept 9, 2026"
       ],
       "confidence": "needs_review",
-      "notes": "HDMF Circular 499-2026 (effective Aug 21, 2026, with a six-month transition to about Feb 21, 2027) requires every employer to enroll in Virtual Pag-IBIG for Employers and prepare the remittance schedule in its eSRS facility; after the transition, remittances are accepted only with an eSRS payment reference number. It replaced the old schedule staggered by the first letter of the employer's registered name (A–D the 10th–14th, E–L 15th–19th, M–Q 20th–24th, R–Z 25th–month-end, under Circular 275) with a new letter-based schedule whose due days were not found here, so the 10th, the earliest of the old windows, is shown; check your due date in eSRS. The Philippine Information Agency (Nov 7, 2026) reported that a due date on a non-working day moves to the next working day and that late remittances are charged 1/10 of 1% a day (one source; not confirmed)."
+      "notes": "HDMF Circular 499-2026 (effective Aug 21, 2026) requires every employer to enroll in Virtual Pag-IBIG for Employers and prepare the remittance schedule in its eSRS facility. New due days, by the first letter of the employer's registered name, in the month after the month covered: A to F, the 1st to the 7th; G to N, the 5th to the 11th; O to Z, numbers and special characters, the 9th to the 15th. The 7th is shown, the earliest of the three last days; your own may be the 11th or the 15th. The old schedule (Circular 275: A-D the 10th-14th, E-L the 15th-19th, M-Q the 20th-24th, R-Z the 25th to month-end) is superseded. For six months from Aug 21, 2026 (to about Feb 21, 2027, extendable) over-the-counter payment at Pag-IBIG branches is still allowed; after that a payment reference number from eSRS is needed, and the circular says the new schedule is then fully implemented. A due date on a non-working day, or on a day work is suspended, moves to the next working day; late remittances are charged 1/10 of 1% a day. Read from Grant Thornton's reproduction of the circular (the Pag-IBIG site could not be opened), so this stays unconfirmed."
     },
     {
       "id": "sss-self",
@@ -991,12 +1097,12 @@
         "SSS Circular 2019-012 (payment deadlines)"
       ],
       "confidence": "verified",
-      "notes": "Self-employed and voluntary members pay the full 15% themselves, monthly (last day of the following month, shown here) or quarterly (last day of the month following the quarter). OFW members get longer windows (Jan–Sep payable to Dec 31; Oct–Dec to Jan 31). If you are also employed, you still pay on your self-employed earnings; contributions above the maximum salary credit are refunded."
+      "notes": "Self-employed and voluntary members pay the full 15% themselves, monthly (last day of the following month, shown here) or quarterly (last day of the month following the quarter). A missed month cannot be paid later: the SSS does not accept retroactive payments from self-employed and voluntary members, so the month stays a gap in your record. OFW members get longer windows (Jan–Sep payable to Dec 31; Oct–Dec to Jan 31). If you are also employed, you still pay on your self-employed earnings; the SSS says contributions above the maximum salary credit are refunded (not confirmed from an SSS issuance here)."
     },
     {
       "id": "philhealth-self",
-      "title": "Pay PhilHealth premiums (self-employed)",
-      "desc": "Direct contributors paying their own premium on declared monthly income.",
+      "title": "Settle the year's PhilHealth premiums (self-paying)",
+      "desc": "All of the year's premiums of a self-paying member must be paid by December 31. You may pay monthly, quarterly or for several months at once.",
       "form": "PhilHealth SPA",
       "agency": "PhilHealth",
       "category": "payroll",
@@ -1006,18 +1112,21 @@
         ]
       },
       "schedule": {
-        "kind": "monthly",
-        "day": "last",
-        "monthOffset": 1,
-        "calendarBasis": true
+        "kind": "annual_fixed",
+        "month": 12,
+        "day": 31,
+        "calendarBasis": true,
+        "periodBasis": "current_year",
+        "noWeekendShift": true
       },
       "legalBasis": [
-        "RA 11223",
-        "PhilHealth Circular 2026-0011 (self-paying members)",
-        "PhilHealth Advisory 2026-0016 (No SPA, No Payment from Apr 1, 2026)"
+        "RA 11223 (Universal Health Care Act) Sec 9",
+        "PhilHealth Circular 2026-0011 Sec V.B.12-14 (all premiums of the calendar year by December 31; no interest until January 31 of the next year; interest counted from December 31) and Sec VIII (SPA: transition in 2026, required from Jan 1, 2027)",
+        "PhilHealth Advisory 2026-0016",
+        "PhilHealth Circular 2026-0010 (one-time waiver of interest on missed premiums of Nov 2019 to Dec 2025)"
       ],
-      "confidence": "needs_review",
-      "notes": "Generate a Statement of Premium Account (SPA) before paying; since April 1, 2026 a payment without one is not accepted. Any number of months may be paid at once. A year's unpaid premiums may be paid without interest until January 31 of the following year (PhilHealth's FAQ on Circular 2026-0011); after that, interest of up to 1.5% a month applies. The monthly dates here are a pay-as-you-go reminder, earlier than that limit. If you are also employed, your employer already remits this from your salary; ask PhilHealth before paying a second time (not confirmed)."
+      "confidence": "verified",
+      "notes": "There is no monthly due date: you may pay for any number of months at a time, but all of the year's premiums must be settled by December 31 (PhilHealth Circular 2026-0011). A one-month grace follows: what is still unpaid may be paid without interest until January 31 of the next year; after that, interest of up to 1.5% a month, compounded monthly, is counted from December 31. The circular has no rule moving these dates for a weekend or holiday, so pay before them. Generate a Statement of Premium Account (SPA) first and pay the amount on it: during 2026 a payment without one is accepted only in limited cases, and from January 1, 2027 a valid SPA is required for every payment (far-flung GIDA areas excepted). Missed premiums of November 2019 to December 2025 may be settled without interest, in instalments, if you apply by December 31, 2027 and your 2026 premiums are paid (Circular 2026-0010). If you are also employed, your employer already remits this from your salary; ask PhilHealth before paying a second time (not confirmed)."
     },
     {
       "id": "pagibig-self",
@@ -1089,8 +1198,8 @@
         "calendarBasis": true
       },
       "legalBasis": [
-        "PD 851 IRR",
-        "DOLE Labor Advisory No. 16-2025 (report via reports.dole.gov.ph by Jan 15, 2026, reiterated annually)"
+        "Rules and Regulations Implementing PD 851, Sec 8 (report of compliance not later than January 15 of each year)",
+        "DOLE Labor Advisory No. 16-2025 (online report by Jan 15, 2026); the 2026 advisory could not be opened"
       ],
       "confidence": "verified",
       "notes": "January 15 of the following year has held across recent annual advisories; the report goes through the DOLE Establishment Report System (reports.dole.gov.ph). Watch each December's advisory for the odd change."
@@ -1117,7 +1226,7 @@
         "Local Government Code (RA 7160) Sec 167"
       ],
       "confidence": "verified",
-      "notes": "Local business taxes accrue January 1 and are payable within the first 20 days of January, in full or as the first of four quarterly installments (the other three are shown as their own item). Barangay clearance is secured first."
+      "notes": "Local business taxes accrue January 1 and are payable within the first 20 days of January, in full or as the first of four quarterly installments (the other three are shown as their own item). The barangay clearance for the permit is applied for and issued at the city or municipal hall, together with the permit (RA 11032 Sec 11(f))."
     },
     {
       "id": "lgu-business-tax-quarterly",
@@ -1210,7 +1319,7 @@
     },
     {
       "id": "bir-looseleaf-books",
-      "title": "Submit bound loose-leaf books",
+      "title": "Register your bound loose-leaf books in ORUS",
       "desc": "Permanently bound copies of last year's loose-leaf books of accounts, with a sworn statement.",
       "form": "via ORUS",
       "agency": "BIR",
@@ -1225,12 +1334,13 @@
         "daysAfterEnd": 15
       },
       "legalBasis": [
-        "RMC 68-2017",
-        "RMC 3-2023 (ORUS registration, QR stamp)",
-        "RMC 4-2026 (one-off extension of the Jan 2026 deadline to Jan 31)"
+        "RMC 68-2017 (loose-leaf books bound within 15 days after the taxable year)",
+        "RMC 3-2023 (registration through ORUS, QR stamp)",
+        "RMC 91-2024 (after registering in ORUS there is no need to go to the RDO)",
+        "RMC 4-2026 (registration online through ORUS; one-off extension of the Jan 2026 deadlines)"
       ],
       "confidence": "verified",
-      "notes": "Within 15 days after the end of the taxable year (January 15 for calendar-year taxpayers; the Jan 2026 round was extended one-off to Jan 31 for ORUS outages). Registration runs through ORUS; the QR 'stamp' goes on the first page of the bound volume; the bound books themselves go to your RDO with the sworn statement."
+      "notes": "Within 15 days after the end of the taxable year (January 15 for calendar-year taxpayers). Bind the year's loose-leaf records, register the bound volumes in ORUS, and paste the printed QR stamp on the first page of each. After registering in ORUS there is no need to go to the RDO; registering at the RDO is allowed only when ORUS has a technical problem (keep proof of the error), on the deadline day when you are already at the RDO, or for senior citizens (RMC 91-2024). The January 2026 round was extended one-off to January 31, 2026 (RMC 4-2026)."
     },
     {
       "id": "bir-cas-books",
@@ -1253,7 +1363,7 @@
         "RMC 3-2023"
       ],
       "confidence": "verified",
-      "notes": "Within 30 days from the close of the taxable year (January 30 for calendar-year taxpayers)."
+      "notes": "Within 30 days from the close of the taxable year (January 30 for calendar-year taxpayers). Registration is online through ORUS; the January 2026 round was extended one-off (RMC 4-2026)."
     },
     {
       "id": "bir-inventory-list",
@@ -1272,14 +1382,15 @@
         "daysAfterEnd": 30
       },
       "legalBasis": [
-        "RMC 57-2015"
+        "RMC 57-2015",
+        "RMC 8-2023 (soft copies on DVD-R or USB)"
       ],
       "confidence": "verified",
       "notes": "Within 30 days following the close of the taxable year (January 30 for calendar-year taxpayers)."
     },
     {
       "id": "sec-afs-calendar",
-      "title": "File audited financial statements with the SEC",
+      "title": "File annual financial statements with the SEC",
       "desc": "Annual audited FS filed through the SEC's eFAST system, with one uniform deadline for calendar-year corporations, set by the year's SEC memorandum circular.",
       "form": "SEC eFAST",
       "agency": "SEC",
@@ -1299,14 +1410,15 @@
         "Revised Corporation Code Sec 177",
         "SRC Rule 68",
         "SEC MC 9-2026 (Feb 11, 2026: single uniform date via eFAST; FY2025's May 29 was revised to June 15, 2026 after the BIR's AITR extension)",
-        "SEC MC 16-2026 (May 13, 2026: monthly late-filing penalties for AFS and GIS suspended to Dec 31, 2026)"
+        "SEC MC 16-2026 (May 13, 2026: monthly late-filing penalties for AFS and GIS suspended to Dec 31, 2026)",
+        "SEC MC 4-2026 (Jan 20, 2026: audited FS only above ₱3,000,000 of total assets or total liabilities, for fiscal years ending on or after Dec 31, 2025)"
       ],
       "confidence": "needs_review",
-      "notes": "The SEC sets the exact date each year by memorandum circular; the old last-digit staggering is gone, but the date can move mid-year (FY2025: May 29 → June 15, 2026). Later years shown at May 29 until each year's MC issues. Attach the BIR eAFS Transaction Reference Number in lieu of a BIR-stamped AFS. PSE-listed/public companies follow the 105-day SEC Form 17-A rule instead. Corporations with total assets or total liabilities under ₱600,000 file FS certified under oath by the treasurer/CFO instead of audited (RCC Sec 177). Late filing in 2026: SEC MC 16-2026 suspends the monthly late-filing penalties for the AFS and GIS from May 13 to Dec 31, 2026; the basic fines under SEC MC 6-2024 still apply, and penalties already paid are not refunded."
+      "notes": "The SEC sets the exact date each year by memorandum circular; the old last-digit staggering is gone, but the date can move mid-year (FY2025: May 29 → June 15, 2026). Later years shown at May 29 until each year's MC issues. Attach the BIR eAFS Transaction Reference Number in lieu of a BIR-stamped AFS. PSE-listed/public companies follow the 105-day SEC Form 17-A rule instead. Audited FS are required only when total assets or total liabilities are more than ₱3,000,000 (SEC MC 4-2026, for fiscal years ending on or after Dec 31, 2025; the old line was ₱600,000). At or below that, file unaudited FS with a Statement of Management's Responsibility signed under oath. Companies with securities registered or sold to the public are always audited. The BIR's own test is separate: gross sales over ₱3M (NIRC Sec 232). Late filing in 2026: SEC MC 16-2026 (signed May 13, 2026) suspends the monthly late-filing penalties for the AFS and GIS until Dec 31, 2026: a late filer must lodge its monitoring request in the SEC's eWATCH system by then, and a request lodged from Jan 1, 2027 carries the monthly penalty again. The basic fines under SEC MC 6-2024 still apply, and penalties already paid are not refunded."
     },
     {
       "id": "sec-afs-fiscal",
-      "title": "File audited financial statements with the SEC",
+      "title": "File annual financial statements with the SEC",
       "desc": "Fiscal-year corporations file audited FS via eFAST within 120 calendar days of fiscal year-end.",
       "form": "SEC eFAST",
       "agency": "SEC",
@@ -1325,10 +1437,11 @@
         "Revised Corporation Code Sec 177",
         "SRC Rule 68",
         "SEC MC 9-2026",
-        "SEC MC 16-2026 (May 13, 2026: monthly late-filing penalties for AFS and GIS suspended to Dec 31, 2026)"
+        "SEC MC 16-2026 (May 13, 2026: monthly late-filing penalties for AFS and GIS suspended to Dec 31, 2026)",
+        "SEC MC 4-2026 (Jan 20, 2026: audited FS only above ₱3,000,000 of total assets or total liabilities, for fiscal years ending on or after Dec 31, 2025)"
       ],
       "confidence": "verified",
-      "notes": "Within 120 calendar days from the end of a fiscal year other than December 31 (per the annual SEC MC, most recently MC 9-2026). Corporations with total assets or total liabilities under ₱600,000 file FS certified under oath by the treasurer/CFO instead of audited (RCC Sec 177). Late filing in 2026: SEC MC 16-2026 suspends the monthly late-filing penalties for the AFS and GIS from May 13 to Dec 31, 2026; the basic fines under SEC MC 6-2024 still apply, and penalties already paid are not refunded."
+      "notes": "Within 120 calendar days from the end of a fiscal year other than December 31 (per the annual SEC MC, most recently MC 9-2026). Audited FS are required only when total assets or total liabilities are more than ₱3,000,000 (SEC MC 4-2026, for fiscal years ending on or after Dec 31, 2025; the old line was ₱600,000). At or below that, file unaudited FS with a Statement of Management's Responsibility signed under oath. Companies with securities registered or sold to the public are always audited. The BIR's own test is separate: gross sales over ₱3M (NIRC Sec 232). Late filing in 2026: SEC MC 16-2026 (signed May 13, 2026) suspends the monthly late-filing penalties for the AFS and GIS until Dec 31, 2026: a late filer must lodge its monitoring request in the SEC's eWATCH system by then, and a request lodged from Jan 1, 2027 carries the monthly penalty again. The basic fines under SEC MC 6-2024 still apply, and penalties already paid are not refunded."
     },
     {
       "id": "sec-gis",
@@ -1351,7 +1464,7 @@
         "SEC MC 16-2026 (May 13, 2026: monthly late-filing penalties for AFS and GIS suspended to Dec 31, 2026)"
       ],
       "confidence": "verified",
-      "notes": "The due date depends on your annual meeting date (often fixed in the by-laws). Diary it 30 days after the meeting; file through eFAST. Late filing in 2026: SEC MC 16-2026 suspends the monthly late-filing penalties for the AFS and GIS from May 13 to Dec 31, 2026; the basic fines under SEC MC 6-2024 still apply, and penalties already paid are not refunded. Beneficial owners are no longer listed on the GIS: they are declared in the SEC's HARBOR registry (see the next item)."
+      "notes": "The due date depends on your annual meeting date (often fixed in the by-laws). Diary it 30 days after the meeting; file through eFAST. Late filing in 2026: SEC MC 16-2026 (signed May 13, 2026) suspends the monthly late-filing penalties for the AFS and GIS until Dec 31, 2026: a late filer must lodge its monitoring request in the SEC's eWATCH system by then, and a request lodged from Jan 1, 2027 carries the monthly penalty again. The basic fines under SEC MC 6-2024 still apply, and penalties already paid are not refunded. Beneficial owners are no longer listed on the GIS: they are declared in the SEC's HARBOR registry (see the next item)."
     },
     {
       "id": "sec-harbor-bo",
@@ -1372,7 +1485,7 @@
         "SEC MC 15-2025 (Beneficial Ownership Disclosure Rules; HARBOR registry live Jan 30, 2026)"
       ],
       "confidence": "needs_review",
-      "notes": "If your 2026 GIS was filed with the beneficial-ownership page before Jan 30, 2026, firm summaries say the first HARBOR filing comes with the 2027 GIS; confirm with the SEC, together with the penalties for late or missing declarations."
+      "notes": "Declare the beneficial owners in HARBOR and report a change within seven days. The SEC's notice of Jan 29, 2026 (questions and answers, as reproduced by Grant Thornton) says a 2026 GIS already filed with the beneficial-ownership page before Jan 30, 2026 need not be filed again through HARBOR, and that a GIS cannot be filed once the declaration is due and missing. The SEC's own pages could not be opened here, so confirm with the SEC, together with the penalties for late or missing declarations."
     },
     {
       "id": "bir-8pct-election",
@@ -1515,7 +1628,7 @@
     {
       "id": "bir-micro-abatement-2026",
       "title": "One-time penalty abatement for micro taxpayers: avail by Dec 31, 2026",
-      "desc": "Micro taxpayers (gross sales below ₱3M, per their BIR registration records as of Dec 31, 2025) can clear delinquencies, assessments and open stop-filer cases existing as of Dec 31, 2025, where the basic tax and/or penalties are ₱80,000 or less for a taxable year, by paying an abatement fee of ₱5,000 per taxable year once the application is approved. Apply at your RDO by Dec 31, 2026.",
+      "desc": "Micro taxpayers (gross sales below ₱3M, per their BIR registration records as of Dec 31, 2025) can clear delinquencies, assessments and open stop-filer cases existing as of Dec 31, 2025, where the basic tax and/or penalties are ₱80,000 or less for a taxable year, by paying an abatement fee of ₱5,000 per taxable year within 5 working days of filing the application. Apply at your RDO by Dec 31, 2026.",
       "form": "per RR 4-2026",
       "agency": "BIR",
       "category": "admin",
@@ -1529,11 +1642,11 @@
       },
       "showUntil": "2026-12-31",
       "legalBasis": [
-        "RR 4-2026 (issued June 18, 2026; posted June 22; effective July 7, 2026, per firm alerts)",
-        "RMC 84-2026 (questions and answers on RR 4-2026: who qualifies, documents, filing, the fee)"
+        "RR 4-2026 (dated June 18, 2026; Secs 6-8: application per taxable year at the RDO, ₱5,000 fee on Form 0605, until Dec 31, 2026)",
+        "RMC 84-2026 (questions and answers on RR 4-2026)"
       ],
-      "confidence": "needs_review",
-      "notes": "You can apply until December 31, 2026 (the Secretary of Finance may extend the period). If you have old open 2550Q/2551Q cases or small assessments, ask your CPA whether this clears them before the window closes. The issuance and effectivity dates come from firm alerts (Grant Thornton, KPMG), not from the BIR text itself; RMC 84-2026 and the firm alerts describe the ₱5,000 fee as per taxable year, and no extension of the Dec 31, 2026 window had been found as of November 12, 2026."
+      "confidence": "verified",
+      "notes": "You can apply until December 31, 2026, unless the Secretary of Finance extends it (RR 4-2026 Sec 8); no extension had been found as of November 30, 2026. File the application for each taxable year at your RDO, stating the tax types and the basic amount due. Pay the ₱5,000 fee on Form 0605 within 5 working days from filing and give the RDO the proof of payment within 5 working days from paying: without the proof the application is void, though it may be filed again within the period. The fee is not refunded if the application is denied or withdrawn; it is applied to the amount owed. If you have old open 2550Q/2551Q cases or small assessments, ask your CPA whether this clears them before the window closes."
     },
     {
       "id": "dti-bn-renewal",
@@ -1551,7 +1664,7 @@
         "kind": "ongoing"
       },
       "legalBasis": [
-        "RA 3883 (Business Name Law), as amended",
+        "Act No. 3883 (Business Name Law), as amended",
         "DTI BNRS rules (DAO 18-07 lineage)"
       ],
       "confidence": "verified",
@@ -1598,10 +1711,11 @@
         "calendarBasis": true
       },
       "legalBasis": [
-        "BIR tax calendar for 2026, as reproduced in the Grant Thornton and PwC tax calendars (eSales report: the 8th of the following month for TINs ending in an even number, the 10th for odd)"
+        "RMO 12-2012 Part IV (monthly eSales report for every enrolled machine, with or without sales)",
+        "RMC 45-2014 (the 8th of the following month for a TIN ending in an even number, the 10th for odd)"
       ],
-      "confidence": "needs_review",
-      "notes": "TIN ending in an even number: the 8th of the following month; odd: the 10th. The 8th is shown, as the earlier date. The issuance behind these dates was not read here; confirm with your RDO."
+      "confidence": "verified",
+      "notes": "TIN ending in an even number: the 8th of the following month; odd: the 10th. The 8th is shown, as the earlier date. Report every enrolled machine every month, also a month with no sales."
     },
     {
       "id": "bir-1905-updates",
@@ -1625,7 +1739,7 @@
         "RMC 47-2026 (closure and cancellation of registration)"
       ],
       "confidence": "verified",
-      "notes": "Under EOPT, transfers and updates can be filed at any RDO, with no transfer-first requirement (RA 11976; RMC 91-2024). Closing a business: RMC 47-2026 (May 19, 2026) simplified closure and cancellation of registration: file Form 1905 with a short list of documents, surrender unused invoices with their inventory, and micro taxpayers are no longer audited first as a rule. Until the closure is completed, every return stays due, so file it as soon as operations stop."
+      "notes": "A business that moves to another RDO files Form 1905 at its current RDO, which sends the records on within 5 days (a branch) or 10 days (the head office); open cases move with it under a Transfer Commitment Form unless an audit is going on (RMC 91-2024). An individual not in business may file online through ORUS or at the new RDO, and that transfer takes effect on filing. Closing a business: RMC 47-2026 (May 19, 2026) simplified closure: file Form 1905 with the short list of documents and surrender unused invoices with their inventory; micro taxpayers are not audited first. Returns stay due, with penalties, until the complete closure documents are submitted, so file as soon as operations stop."
     },
     {
       "id": "bir-fbt-note",
@@ -1647,7 +1761,7 @@
         "RR 11-2018"
       ],
       "confidence": "needs_review",
-      "notes": "Rank-and-file benefits are taxed through compensation withholding instead. If you grant such benefits, add the 1603Q dates to your calendar with your CPA."
+      "notes": "Rank-and-file benefits are taxed through compensation withholding instead. If you grant such benefits, add the 1603Q dates to your calendar with your CPA. RR 11-2018 has this return accompanied by the Quarterly Alphalist of Payees as well; ask your RDO how it wants the list."
     },
     {
       "id": "emp-substituted",
@@ -1741,41 +1855,38 @@
       "rawDate": "2026-10-25",
       "newDate": "2026-10-29",
       "basis": "RMC 115-2026",
-      "notes": "RMC 115-2026 (Oct 26, 2026) moved the quarterly VAT and percentage tax returns due October 26, 2026, with their required attachments, to October 29, 2026, without penalties, because the eFPS was unavailable (reported by GMA News, the Inquirer and DZRH)."
+      "notes": "RMC 115-2026 (Oct 26, 2026) moved the filing and payment of Forms 2550Q and 2551Q that fell due on October 26, 2026 to October 29, 2026, without penalties, because the eFPS was unavailable. Its title covers the required attachments as well; its text names the two returns. Read from the BIR's copy of the circular on November 30, 2026."
     },
     {
       "obligationId": "bir-2551q",
       "rawDate": "2026-10-25",
       "newDate": "2026-10-29",
       "basis": "RMC 115-2026",
-      "notes": "RMC 115-2026 (Oct 26, 2026) moved the quarterly VAT and percentage tax returns due October 26, 2026, with their required attachments, to October 29, 2026, without penalties, because the eFPS was unavailable (reported by GMA News, the Inquirer and DZRH)."
+      "notes": "RMC 115-2026 (Oct 26, 2026) moved the filing and payment of Forms 2550Q and 2551Q that fell due on October 26, 2026 to October 29, 2026, without penalties, because the eFPS was unavailable. Its title covers the required attachments as well; its text names the two returns. Read from the BIR's copy of the circular on November 30, 2026."
     },
     {
       "obligationId": "bir-1601c",
       "rawDate": "2026-11-10",
       "newDate": "2026-11-13",
       "basis": "RMC 118-2026",
-      "scope": "For returns filed through eBIRForms; eFPS dates did not move.",
-      "coverageConfirmed": false,
-      "notes": "RMC 118-2026 moved returns and payments that fell due on November 10, 2026 (and certain ones due November 10 to 12) to November 13, 2026, nationwide, because the eBIRForms Offline Package was unavailable; deadlines for filings through other systems, such as the eFPS, did not move (reported Nov 11, 2026 by the Tribune, the Inquirer and the Manila Bulletin). The circular's list of returns was not seen here."
+      "scope": "For non-eFPS filers (returns filed through eBIRForms); eFPS dates did not move.",
+      "notes": "RMC 118-2026 (Nov 10, 2026) moved to November 13, 2026, nationwide, the returns and payments due November 10 that it lists, because the eBIRForms Offline Package was unavailable. The list names Forms 1601-C, 0619-E and 0619-F of non-eFPS filers for October 2026 (also 1600-VT and 1600-PT with their monthly alphalist, 1606, 0620, 2200-M and 2200-C, and one-time returns and Form 0605 payments due November 10 to 12). Deadlines for filings through other systems did not move. Read from the BIR's copy of the circular on November 30, 2026."
     },
     {
       "obligationId": "bir-0619e",
       "rawDate": "2026-11-10",
       "newDate": "2026-11-13",
       "basis": "RMC 118-2026",
-      "scope": "For returns filed through eBIRForms; eFPS dates did not move.",
-      "coverageConfirmed": false,
-      "notes": "RMC 118-2026 moved returns and payments that fell due on November 10, 2026 (and certain ones due November 10 to 12) to November 13, 2026, nationwide, because the eBIRForms Offline Package was unavailable; deadlines for filings through other systems, such as the eFPS, did not move (reported Nov 11, 2026 by the Tribune, the Inquirer and the Manila Bulletin). The circular's list of returns was not seen here."
+      "scope": "For non-eFPS filers (returns filed through eBIRForms); eFPS dates did not move.",
+      "notes": "RMC 118-2026 (Nov 10, 2026) moved to November 13, 2026, nationwide, the returns and payments due November 10 that it lists, because the eBIRForms Offline Package was unavailable. The list names Forms 1601-C, 0619-E and 0619-F of non-eFPS filers for October 2026 (also 1600-VT and 1600-PT with their monthly alphalist, 1606, 0620, 2200-M and 2200-C, and one-time returns and Form 0605 payments due November 10 to 12). Deadlines for filings through other systems did not move. Read from the BIR's copy of the circular on November 30, 2026."
     },
     {
       "obligationId": "bir-0619f",
       "rawDate": "2026-11-10",
       "newDate": "2026-11-13",
       "basis": "RMC 118-2026",
-      "scope": "For returns filed through eBIRForms; eFPS dates did not move.",
-      "coverageConfirmed": false,
-      "notes": "RMC 118-2026 moved returns and payments that fell due on November 10, 2026 (and certain ones due November 10 to 12) to November 13, 2026, nationwide, because the eBIRForms Offline Package was unavailable; deadlines for filings through other systems, such as the eFPS, did not move (reported Nov 11, 2026 by the Tribune, the Inquirer and the Manila Bulletin). The circular's list of returns was not seen here."
+      "scope": "For non-eFPS filers (returns filed through eBIRForms); eFPS dates did not move.",
+      "notes": "RMC 118-2026 (Nov 10, 2026) moved to November 13, 2026, nationwide, the returns and payments due November 10 that it lists, because the eBIRForms Offline Package was unavailable. The list names Forms 1601-C, 0619-E and 0619-F of non-eFPS filers for October 2026 (also 1600-VT and 1600-PT with their monthly alphalist, 1606, 0620, 2200-M and 2200-C, and one-time returns and Form 0605 payments due November 10 to 12). Deadlines for filings through other systems did not move. Read from the BIR's copy of the circular on November 30, 2026."
     }
   ]
 }

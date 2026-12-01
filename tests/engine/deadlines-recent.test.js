@@ -16,10 +16,9 @@ const recent = (p, todayS) => recentDeadlines(OB, p, { today: fromISO(todayS), h
 const view = list => list.map(d => [iso(d.date), d.obligation.id, d.label, d.daysAgo])
 
 const OCT_27 = [
-  ['2026-09-01', 'philhealth-self', 'Jul 2026', 56],
   ['2026-09-01', 'sss-self', 'Jul 2026', 56],
   ['2026-09-10', 'pagibig-self', 'Aug 2026', 47],
-  ['2026-09-30', 'philhealth-self', 'Aug 2026', 27],
+  // Audit Nov 30, 2026: PhilHealth for the self-paying has one date a year (Dec 31), no monthly ones.
   ['2026-09-30', 'sss-self', 'Aug 2026', 27],
   ['2026-10-12', 'pagibig-self', 'Sep 2026', 15],
   ['2026-10-15', 'bir-annual-itr-2nd-installment', null, 12],

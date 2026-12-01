@@ -11,7 +11,7 @@
     ],
     "legalBasis": ["NIRC Sec 24(A)(2)(a), as amended by RA 10963 (TRAIN); rates effective Jan 1, 2023 onward"],
     "confidence": "verified",
-    "notes": "Base is the tax on the bracket floor; rate applies to the excess over the floor. Watch: the post-SONA 2026 package would change this table from TY2027 if enacted: HB 10345 (₱350k zero bracket) cleared the House Ways & Means committee Aug 10, 2026; Senate counterparts SB 2338 (₱350k) and SB 1685 (₱500k) pending. Not enacted as of November 12, 2026: no Senate approval or signed law was found (re-checked by web search); re-verify before the 2027 tax year, because a law raising the zero bracket would also change the withholding tables from its effective date."
+    "notes": "Base is the tax on the bracket floor; rate applies to the excess over the floor. Watch: the post-SONA 2026 package would change this table from TY2027 if enacted: HB 10345 (₱350k zero bracket) cleared the House Ways & Means committee Aug 10, 2026; Senate counterparts SB 2338 (₱350k) and SB 1685 (₱500k) pending. Not enacted as of November 30, 2026: no floor vote, Senate approval or signed law was found (re-checked by web search; a Nov 26 news report expected House floor debate in early December, aiming at January 2027); re-verify before the first payroll of January 2027, because a law raising the zero bracket would also change the withholding tables from its effective date."
   },
   "eightPercent": {
     "value": {
@@ -22,19 +22,19 @@
     },
     "legalBasis": ["NIRC Sec 24(A)(2)(b), as amended by RA 10963", "RR 8-2018 Sec 3", "RMO 23-2018", "RMC 50-2018"],
     "confidence": "verified",
-    "notes": "In lieu of both graduated income tax and the Sec 116 percentage tax. Unavailable to VAT-registered taxpayers, those over the ₱3M threshold, those subject to other percentage taxes (Secs 117-127), GPP partners, and income-tax-exempt individuals such as registered BMBEs (RMO 23-2018). Mixed-income earners get no extra ₱250,000 reduction on the business side; it is embedded in the graduated computation of their compensation income. Elected each year on or before the first quarterly filing (1701Q, or 2551Q if earlier) or via Form 1905; irrevocable for the year. Breaching ₱3M mid-year puts the ENTIRE year back on graduated rates (8% payments become credits) plus percentage tax until VAT registration."
+    "notes": "In lieu of both graduated income tax and the Sec 116 percentage tax. Unavailable to VAT-registered taxpayers, those over the ₱3M threshold, those subject to other percentage taxes (Secs 117-127), GPP partners, and income-tax-exempt individuals such as registered BMBEs (RMO 23-2018). Mixed-income earners get no extra ₱250,000 reduction on the business side; it is embedded in the graduated computation of their compensation income. Elected each year on or before the first quarterly filing (1701Q, or 2551Q if earlier) or via Form 1905; irrevocable for the year. Breaching ₱3M mid-year puts the ENTIRE year back on graduated rates (8% payments become credits), with percentage tax from January to the end of the month the ₱3M is passed and VAT from the first day of the next month (RR 8-2018 Sec 12). RR 8-2018 counts other non-operating income toward the ₱3M and words that percentage tax as covering 'sales/receipts and other non-operating income'; the estimator computes it on sales only, and treats a taxpayer whose sales alone stay at ₱3M or less as still non-VAT while crediting the 8% already paid (owner decision, Dec 1, 2026: the Tax Code puts the VAT threshold and the percentage tax on gross sales)."
   },
   "osd": {
     "value": { "rate": 0.40, "basis": "gross sales/receipts" },
-    "legalBasis": ["NIRC Sec 34(L), as amended by RA 9504"],
+    "legalBasis": ["NIRC Sec 34(K), formerly Sec 34(L) (renumbered by RA 11976), as amended by RA 9504 and RA 10963", "RR 16-2008", "RR 8-2018 Sec 8 (the choice is made on the return for the first quarter)"],
     "confidence": "verified",
-    "notes": "For individuals, OSD is 40% of gross sales/receipts (corporations compute it on gross income instead). Election is irrevocable for the taxable year."
+    "notes": "For individuals, OSD is 40% of gross sales/receipts (corporations compute it on gross income instead). The choice is made on the return for the first quarter and is irrevocable for the taxable year."
   },
   "netOperatingLossCarryOver": {
     "value": { "carryOverYears": 3, "pandemicLossYears": [2020, 2021], "pandemicCarryOverYears": 5 },
-    "legalBasis": ["NIRC Sec 34(D)(3)", "RR 14-2001 (NOLCO is deductible on the quarterly and the annual returns; not against MCIT gross income)", "RR 16-2008 (not claimable while on OSD; the 3 years still run)", "RA 11494 (losses incurred in 2020 and 2021: 5 years)"],
+    "legalBasis": ["NIRC Sec 34(D)(3)", "RR 14-2001 (net operating loss: the excess of allowable deductions over the gross income of the business; deductible on the quarterly and the annual returns; not against MCIT gross income; not claimable in a year on the OSD, and the 3 years still run)", "RA 11494 and RR 25-2020 (losses of taxable years 2020 and 2021: 5 years)", "RMC 81-2026 (how to enter 2020 and 2021 losses in eBIRForms and eFPS, which accept only 3 years)", "BIR Form 1701 (January 2018) Schedule 3.A: item 23 = item 18 (net income or loss) + item 22 (other non-operating income)"],
     "confidence": "needs_review",
-    "notes": "A net operating loss of the business (itemized deductions above gross income) is carried over as a deduction from business income for the next 3 years, only in years the taxpayer itemizes; it cannot be used while on the OSD or the 8% option, and those years still count toward the 3. The estimator applies prior-year NOLCO to the itemized option only and never against compensation income (owner decision 16; whether a mixed-income earner's business loss may reduce compensation was not confirmed from a primary source, REVIEW.md 4.2). The corporate estimator applies the same rule: itemized deductions only, against taxable income, never against the MCIT (which is on gross income), on the annual view and on the quarterly (1702Q) view alike, since RR 14-2001 allows NOLCO as a deduction on the quarterly and the annual returns. The 5-year period for 2020 and 2021 losses (RA 11494) is shown as 'check with your CPA'."
+    "notes": "A net operating loss of the business (allowable deductions above gross income) is carried over as a deduction from gross income for the next 3 years, only in years the taxpayer itemizes; it cannot be used while on the OSD or the 8% option, and those years still count toward the 3. Losses of taxable years 2020 and 2021 carry over for 5 years (RR 25-2020): a 2020 loss could be used through 2025 and a 2021 loss through 2026. Since Nov 30, 2026 (confirmed by the owner on Dec 1, 2026) the individual estimator follows Form 1701: a loss from operations is first set against other non-operating income and only the rest becomes NOLCO, and prior-year NOLCO reduces business and other non-operating income alike. It applies prior-year NOLCO to the itemized option only and never against compensation income (owner decision 16; whether a mixed-income earner's business loss may reduce compensation was not found in any source read, which is why this rule stays unconfirmed). The corporate estimator applies the same rule: itemized deductions only, against taxable income, never against the MCIT (which is on gross income), on the annual view and on the quarterly (1702Q) view alike, since RR 14-2001 allows NOLCO as a deduction on the quarterly and the annual returns. The 5-year period for 2020 and 2021 losses is confirmed (RR 25-2020; RMC 81-2026)."
   },
   "returnLineRounding": {
     "value": { "unit": "peso", "method": "49 centavos or less drop, 50 or more round up, per form line" },
@@ -46,7 +46,7 @@
     "value": 90000,
     "legalBasis": ["NIRC Sec 32(B)(7)(e), as amended by RA 10963"],
     "confidence": "verified",
-    "notes": "13th month pay and other benefits excluded from gross income up to ₱90,000 per year, unchanged through 2026 (excess de minimis counts toward this cap). Watch: a House committee proposal would raise it to ₱120,000 alongside the TY2027 bracket package; not enacted as of November 12, 2026."
+    "notes": "13th month pay and other benefits excluded from gross income up to ₱90,000 per year, unchanged through 2026 (excess de minimis counts toward this cap). Watch: bills in the House would raise it (₱120,000 in one, ₱150,000 in others; no committee action on them was found); not enacted as of November 30, 2026."
   },
   "annualITRInstallment": {
     "value": { "secondInstallmentDue": "October 15" },
@@ -56,8 +56,8 @@
   },
   "afsRequiredAboveGross": {
     "value": 3000000,
-    "legalBasis": ["NIRC Sec 232, as amended by RA 10963 (TRAIN)", "RR 8-2018 (8% filers keep books but need no audited FS)", "NIRC Sec 34(L) (OSD filers need not submit FS)"],
+    "legalBasis": ["NIRC Sec 232, as amended by RA 10963 (TRAIN)", "RR 8-2018 (8% filers keep books but need no audited FS)", "NIRC Sec 34(K), formerly Sec 34(L) (OSD filers need not submit FS)"],
     "confidence": "verified",
-    "notes": "Books audited by an independent CPA required when gross annual sales exceed ₱3,000,000, a threshold TRAIN set in 2018, replacing the old ₱150,000-per-quarter trigger; the ₱3M audit line has stood unchanged since, though EOPT layered simplified bookkeeping rules for micro and small taxpayers on top. Individuals validly on the 8% option or claiming the OSD are not required to submit audited FS; confirm applicability with your CPA."
+    "notes": "Books audited by an independent CPA required when gross annual sales exceed ₱3,000,000, a threshold TRAIN set in 2018, replacing the old ₱150,000-per-quarter trigger; the ₱3M audit line has stood unchanged since. Individuals validly on the 8% option or claiming the OSD are not required to submit audited FS; confirm applicability with your CPA."
   }
 }

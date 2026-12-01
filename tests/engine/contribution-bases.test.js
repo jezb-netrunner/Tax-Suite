@@ -82,12 +82,12 @@ describe('Pag-IBIG on monthly compensation (basic + regular pay), needs_review',
 })
 
 describe('minimum wage earners: SSS counts the commissions and the holiday/overtime pay', () => {
-  it('WH:WS-09 ₱18,127.92 + ₱6,000: MSC ₱24,000 -> SSS ₱1,200; total ₱1,853.20; take-home ₱22,274.72; still ₱0 withheld', () => {
+  it('WH:WS-09 ₱18,127.92 + ₱6,000: MSC ₱24,000 -> SSS ₱1,200; total ₱1,853.20; taxable ₱6,000 − ₱1,853.20 = ₱4,146.80; take-home ₱22,274.72; still ₱0 withheld', () => {
     const r = estimateEmployee({ mwe: true, mweDailyRate: 695, payFactor: 313, monthlyAllowances: 6000 })
     expect(r.deductions.sss).toBe(1200)
     expect(r.deductions.philhealth).toBe(453.2)
     expect(r.deductions.total).toBe(1853.2)
-    expect(r.monthlyTaxable).toBe(6000)
+    expect(r.monthlyTaxable).toBe(4146.8) // owner decision of Dec 1, 2026: the shares reduce the taxable pay (was 6,000)
     expect(r.monthlyWithholding).toBe(0)
     expect(r.monthlyTakeHome).toBe(22274.72)
   })

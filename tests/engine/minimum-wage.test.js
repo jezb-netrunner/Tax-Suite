@@ -10,6 +10,12 @@ import wcomp from '../../src/data/rules/withholding-compensation.json'
 // differential and hazard pay are exempt (NIRC Sec 24(A)(2), RA 9504;
 // RR 11-2018; Soriano v. Secretary of Finance). Other pay stays taxable, and
 // 13th-month pay and other benefits above ₱90,000.
+//
+// Owner decision of Dec 1, 2026 (audit of Nov 30, 2026, point 7): the employee's
+// SSS, PhilHealth and Pag-IBIG shares reduce the taxable other pay, as on BIR
+// Forms 1601-C and 2316 (taxable compensation = total compensation less the
+// statutory minimum wage and less the mandatory contributions). Before, they
+// were treated as paid out of the tax-free minimum wage.
 
 const row = (rows, re) => rows.find(x => re.test(x.label))
 
@@ -41,39 +47,44 @@ describe('WH:WS-08 NCR minimum wage earner, ₱755 × 365 days (monthly-paid)', 
 
 describe('WH:WS-09 ₱695 × 313 days (six-day week) with ₱6,000 a month in commissions', () => {
   const r = estimateEmployee({ mwe: true, mweDailyRate: 695, payFactor: 313, monthlyAllowances: 6000 })
-  it('minimum wage 695 × 313 ÷ 12 = ₱18,127.92 is exempt; only the ₱6,000 is taxable', () => {
+  it('minimum wage 695 × 313 ÷ 12 = ₱18,127.92 is exempt; the ₱6,000 less the ₱1,853.20 of shares is taxable', () => {
     expect(r.minimumWage).toBe(18127.92)
     expect(r.exemptPay).toBe(18127.92)
-    expect(r.monthlyTaxable).toBe(6000)
+    // Shares: SSS 1,200 (MSC 24,000) + PhilHealth 453.20 + Pag-IBIG 200 = 1,853.20.
+    expect(r.monthlyTaxable).toBe(4146.8)
   })
-  it('withholding ₱0.00 (not ₱261.27); annual taxable ₱72,000, tax ₱0.00 (not ₱3,134.64)', () => {
+  it('withholding ₱0.00 (not ₱261.27); annual taxable ₱49,761.60, tax ₱0.00 (not ₱3,134.64)', () => {
     expect(r.monthlyWithholding).toBe(0)
-    expect(r.annualTaxable).toBe(72000)
+    expect(r.annualTaxable).toBe(49761.6)
     expect(r.annualTax).toBe(0)
   })
   it('Payroll tab: ₱0.00 to remit (not ₱261.27)', () => {
     const p = estimatePayroll({ mwe: true, mweDailyRate: 695, payFactor: 313, monthlyAllowances: 6000 })
-    expect(p.monthlyTaxable).toBe(6000)
+    expect(p.monthlyTaxable).toBe(4146.8)
     expect(p.monthlyWithholding).toBe(0)
+    expect(row(p.rows, /^Less: tax-free pay of a minimum wage earner/).value).toBe(-18127.92)
   })
 })
 
 describe('WH:WS-22 ₱695 × 365 days (monthly-paid) with ₱3,000 a month in commissions', () => {
   const r = estimateEmployee({ mwe: true, mweDailyRate: 695, payFactor: 365, monthlyAllowances: 3000 })
-  it('minimum wage ₱21,139.58 exempt; ₱3,000 taxable; ₱0.00 a month and a year (not ₱229.28 / ₱2,750.70)', () => {
+  it('minimum wage ₱21,139.58 exempt; ₱3,000 less ₱1,928.49 of shares taxable; ₱0.00 a month and a year (not ₱229.28 / ₱2,750.70)', () => {
     expect(r.minimumWage).toBe(21139.58)
-    expect(r.monthlyTaxable).toBe(3000)
+    // Shares: SSS 1,200 (MSC 24,000) + PhilHealth 528.49 + Pag-IBIG 200 = 1,928.49.
+    expect(r.deductions.total).toBe(1928.49)
+    expect(r.monthlyTaxable).toBe(1071.51)
     expect(r.monthlyWithholding).toBe(0)
-    expect(r.annualTaxable).toBe(36000)
+    expect(r.annualTaxable).toBe(12858.12)
     expect(r.annualTax).toBe(0)
   })
 })
 
 describe('MWE: holiday, overtime, night-differential and hazard pay are exempt; other pay is taxed', () => {
-  // ₱755 × 365 ÷ 12 = 22,964.58 exempt + ₱4,000 OT/holiday pay exempt; ₱30,000 commissions taxable.
-  //   Monthly: (30,000 − 20,833) × 15% = 1,375.05
-  //   Annual: 30,000 × 12 = 360,000 + (100,000 − 90,000) bonus = 370,000 -> (370,000 − 250,000) × 15% = 18,000.00
-  //   Withheld 12 × 1,375.05 = 16,500.60 -> December extra 1,499.40
+  // ₱755 × 365 ÷ 12 = 22,964.58 exempt + ₱4,000 OT/holiday pay exempt; ₱30,000 commissions taxable,
+  // less the shares: SSS 1,750 (MSC 35,000) + PhilHealth 574.12 + Pag-IBIG 200 = 2,524.12.
+  //   Monthly taxable: 30,000 − 2,524.12 = 27,475.88 -> (27,475.88 − 20,833) × 15% = 996.43
+  //   Annual: 27,475.88 × 12 = 329,710.56 + (100,000 − 90,000) bonus = 339,710.56 -> (339,710.56 − 250,000) × 15% = 13,456.58
+  //   Withheld 12 × 996.43 = 11,957.16 -> December extra 1,499.42
   const r = estimateEmployee({
     mwe: true, mweDailyRate: 755, payFactor: 365, mweExtraPay: 4000, monthlyAllowances: 30000, bonusesAnnual: 100000,
   })
@@ -81,12 +92,18 @@ describe('MWE: holiday, overtime, night-differential and hazard pay are exempt; 
     expect(r.exemptPay).toBe(26964.58)
     expect(row(r.rows, /^Holiday, overtime/).value).toBe(4000)
   })
-  it('only the commissions and the bonus above ₱90,000 are taxed', () => {
-    expect(r.monthlyTaxable).toBe(30000)
-    expect(r.monthlyWithholding).toBe(1375.05)
-    expect(r.annualTaxable).toBe(370000)
-    expect(r.annualTax).toBe(18000)
-    expect(r.yearEndDifference).toBe(1499.4)
+  it('only the commissions (less the shares) and the bonus above ₱90,000 are taxed', () => {
+    expect(r.deductions.total).toBe(2524.12)
+    expect(r.monthlyTaxable).toBe(27475.88)
+    expect(r.monthlyWithholding).toBe(996.43)
+    expect(r.annualTaxable).toBe(339710.56)
+    expect(r.annualTax).toBe(13456.58)
+    expect(r.yearEndDifference).toBe(1499.42)
+  })
+  it('a minimum wage earner with no other pay: the shares do not make the taxable pay negative', () => {
+    const none = estimateEmployee({ mwe: true, mweDailyRate: 755, payFactor: 365, mweExtraPay: 4000 })
+    expect(none.monthlyTaxable).toBe(0)
+    expect(none.monthlyWithholding).toBe(0)
   })
   it('extra pay is ignored when the switch is off (not a minimum wage earner)', () => {
     const off = estimateEmployee({ monthlyBasic: 25000, mweExtraPay: 4000 })

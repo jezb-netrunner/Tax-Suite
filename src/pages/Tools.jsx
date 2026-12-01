@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { estimatePenalty, parseISODate } from '../engine/estimators/penalties.js'
+import { estimatePenalty, parseISODate, NO_TAX_DUE_RANGE } from '../engine/estimators/penalties.js'
 import { projectYear, projectorKind, MONTHS_MIN, MONTHS_MAX } from '../engine/estimators/projector.js'
 import { withholdingCalculator, PAY_PERIODS, PAY_FACTORS, DEFAULT_PAY_FACTOR } from '../engine/estimators/payroll.js'
 import businessTax from '../data/rules/business-tax.json'
@@ -23,6 +23,10 @@ const SUR = penaltyRules.surcharge.value
 const INT = penaltyRules.interest.value
 const SMALL_BELOW = penaltyRules.classification.value.small.grossSalesBelow
 const DAYS_IN_YEAR = penaltyRules.interestDayCount.value.daysInYear
+// Which row of the RMO 7-2015 schedule the compromise amount came from.
+const COMPROMISE_BASIS = { 'tax-unpaid': 'by the tax unpaid', withholding: 'by the tax not remitted', 'gross-sales': 'by the gross sales on the return' }
+const NO_TAX_SALES_FIRST = penaltyRules.compromiseTiersNoTaxDue.value[0].grossSalesUpTo
+const HALF_RATE = penaltyRules.compromiseMicroSmall.value.rate
 
 // Audit Nov 2026 (U8): the deadline extensions the calendar knows
 // (obligations.json "overrides"), grouped by the date they moved, so the
@@ -122,6 +126,10 @@ function PenaltyCard() {
   const [paidDate, setPaidDate] = useState(null) // null = today in Manila
   const [microSmall, setMicroSmall] = useState(true)
   const [willful, setWillful] = useState(false)
+  // Audit Nov 30, 2026: the compromise schedule has its own row for withholding
+  // tax returns and for returns with no tax due (by gross sales).
+  const [returnKind, setReturnKind] = useState('tax')
+  const [grossSales, setGrossSales] = useState(null)
 
   const paid = paidDate ?? iso(today)
   const dueErr = dateError(dueDate, 'Enter the original due date of the return or payment.')
@@ -130,9 +138,10 @@ function PenaltyCard() {
   const ready = !dueErr && !paidErr && !taxBlank
 
   const pen = useMemo(
-    () => (ready ? estimatePenalty({ taxDue, dueDate, paymentDate: paid, microSmall, willful }) : null),
-    [ready, taxDue, dueDate, paid, microSmall, willful]
+    () => (ready ? estimatePenalty({ taxDue, dueDate, paymentDate: paid, microSmall, willful, returnKind, grossSales }) : null),
+    [ready, taxDue, dueDate, paid, microSmall, willful, returnKind, grossSales]
   )
+  const noTaxDue = !taxBlank && Number(taxDue) === 0
 
   const reducedFrom = fmtShort(SUR.microSmallFrom)
   const notes = []
@@ -182,6 +191,10 @@ function PenaltyCard() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: '16px', marginTop: '18px', alignItems: 'start' }}>
         <NumField label="Basic tax due" value={taxDue} onChange={setTaxDue} emptyValue={null} prefix="₱"
           hint="The tax on the return before penalties. Type 0 for a return with no tax due that was filed late." />
+        {noTaxDue && (
+          <NumField label="Gross sales on the return" value={grossSales} onChange={setGrossSales} emptyValue={null} prefix="₱"
+            hint={`A late return with no tax due is penalized by its gross sales, earnings or receipts: ${money2(NO_TAX_DUE_RANGE.min)} to ${money2(NO_TAX_DUE_RANGE.max)} (RMO 7-2015).`} />
+        )}
         <DateField label="Original due date" value={dueDate} onChange={setDueDate}
           hint="If the BIR extended this deadline (for example for your area after a calamity), enter the extended date."
           error={dueErr && !dueErr.empty ? dueErr.message : null} />
@@ -193,6 +206,13 @@ function PenaltyCard() {
           <div style={{ marginTop: '8px' }}>
             <Seg options={[['eopt', 'Micro / Small'], ['reg', 'Medium / Large']]} value={microSmall ? 'eopt' : 'reg'} onChange={k => setMicroSmall(k === 'eopt')} ariaLabel="Taxpayer size" />
           </div>
+        </div>
+        <div>
+          <span className="lbl" aria-hidden="true">Kind of return</span>
+          <div style={{ marginTop: '8px' }}>
+            <Seg options={[['tax', 'Tax return'], ['withholding', 'Withholding']]} value={returnKind} onChange={setReturnKind} ariaLabel="Kind of return" />
+          </div>
+          <p style={{ fontSize: '12.5px', color: 'var(--mut)', marginTop: '6px', lineHeight: 1.45 }}>Withholding: 1601-C, 0619-E, 0619-F, 1601-EQ, 1601-FQ. They have their own compromise amounts.</p>
         </div>
       </div>
       <div style={{ marginTop: '14px' }}>
@@ -251,7 +271,7 @@ function PenaltyCard() {
               />
             ))}
             {pen.compromiseOnSchedule
-              ? <Row label="Compromise penalty (RMO 7-2015 schedule)" value={money2(pen.compromise)} />
+              ? <Row label={`Compromise penalty (RMO 7-2015 schedule, ${COMPROMISE_BASIS[pen.compromiseBasis]})`} value={money2(pen.compromise)} />
               : <Row label="Compromise penalty" value="Not on the standard schedule" text />}
           </>
         )}
@@ -261,6 +281,19 @@ function PenaltyCard() {
               Estimated total to pay{pen.late && !pen.compromiseOnSchedule ? ' (before any compromise)' : ''}
             </span>
             <span className="mono" style={{ fontSize: '20px', fontWeight: 600, color: 'var(--accInk)' }}>{money2(pen.total)}</span>
+          </div>
+        )}
+        {pen && pen.late && pen.compromiseOnSchedule && pen.compromiseNeedsSales && (
+          <div className="mini-warn">
+            No tax due: the compromise depends on the gross sales on the return. {money2(pen.compromise)} is the lowest
+            amount (sales up to {money2(NO_TAX_SALES_FIRST)}); it goes up to {money2(NO_TAX_DUE_RANGE.max)}. Enter the gross sales above.
+          </div>
+        )}
+        {pen && pen.late && pen.compromiseOnSchedule && pen.compromiseAtHalf !== null && (
+          <div style={infoNote}>
+            Micro and small taxpayers: the BIR's own return guidelines (Forms 2550Q and 1701-MS) say the compromise is {pct(HALF_RATE)} of
+            the schedule, which would be <b>{money2(pen.compromiseAtHalf)}</b>, for a total of <b>{money2(pen.totalWithHalfCompromise)}</b>.
+            The law names that reduction only for invoicing violations, so the full amount is kept in the total above. Ask your RDO which it applies.
           </div>
         )}
         {pen && pen.late && !pen.compromiseOnSchedule && (
